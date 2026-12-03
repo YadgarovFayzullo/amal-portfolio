@@ -437,7 +437,54 @@ function RemoutlyArt({ variant, tags }: ArtProps) {
   );
 }
 
+function DocMaxxingArt({ variant, tags }: ArtProps) {
+  const g = geometry[variant];
+  const hero = variant === "hero";
+  const hover = variant === "hover";
+  const card = !hero;
+  const brand = hero || hover;
+  return (
+    <Art width={g.w} height={g.h} className={brand ? "" : "bg-surface"}>
+      {/* При наведении и на обложке кейса — светлый градиентный фон из макета; размытые пятна можно растягивать. */}
+      {brand && (
+        <Piece src="/img/docmaxxing/hover-bg.webp" x={0} y={0} w={g.w} h={g.h} style={{ objectFit: "fill" }} />
+      )}
+      {/* Новый дашборд в мокапе MacBook — размеры и позиции как у Mary Ai. */}
+      <Piece
+        src="/img/docmaxxing/macbook.webp"
+        contain
+        x={card ? (g.w - 411) / 2 : g.w - 659}
+        y={card ? (g.h - 273) / 2 : 37}
+        w={card ? 411 : 659}
+        h={card ? 273 : 427}
+      />
+      <div className="absolute left-0 top-0 flex items-center" style={{ padding: u(g.pad), gap: u(card ? 8 : 12) }}>
+        <img
+          src="/img/docmaxxing/mark.webp"
+          alt=""
+          style={{
+            width: u(card ? 28 : 40),
+            height: u(card ? 28 : 40),
+            borderRadius: u(card ? 7 : 10),
+          }}
+        />
+        {/* Надпись — PNG с прозрачным фоном, красим маской: тёмная на светлом градиенте, цвет текста на сером. */}
+        <span
+          className={`icon ${brand ? "text-[#16171a]" : "text-fg"}`}
+          style={{
+            ["--icon" as string]: "url(/img/docmaxxing/wordmark.png)",
+            width: u((card ? 16 : 22) * (733 / 96)),
+            height: u(card ? 16 : 22),
+          }}
+        />
+      </div>
+      <Tags items={tags} pad={g.pad} />
+    </Art>
+  );
+}
+
 const arts: Record<CaseSlug, (props: ArtProps) => React.ReactElement> = {
+  docmaxxing: DocMaxxingArt,
   "mary-ai": MaryArt,
   finarum: FinarumArt,
   "ipoteka-bank": IpotekaArt,

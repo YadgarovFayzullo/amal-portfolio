@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Blocks } from "@/components/case-blocks";
 import { Icon } from "@/components/icon";
 import { ProjectArt } from "@/components/project-art";
+import { ZoomImages } from "@/components/zoomable";
 import { cases, getCase, getNeighbours } from "@/content/cases";
 import { contacts, site } from "@/content/site";
 import type { Case } from "@/content/types";
@@ -34,7 +35,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/projects/[
 
   return (
     <article className="flex flex-col">
-      <section className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-1 px-4 py-4 md:px-30 md:py-8">
+      <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-1 px-4 py-4 md:px-30 md:py-8">
         <div className="flex w-full items-center">
           <Link
             href={`/${lang}`}
@@ -55,8 +56,8 @@ export default async function CasePage({ params }: PageProps<"/[lang]/projects/[
         </div>
       </section>
 
-      <div className="mx-auto flex w-full max-w-[800px] flex-col gap-8 px-4 py-8">
-        <section className="flex flex-col gap-6">
+      <div data-reveal className="mx-auto flex w-full max-w-[800px] flex-col gap-8 px-4 py-8">
+        <section data-reveal className="flex flex-col gap-6">
           <h1 className="font-display text-[32px] leading-[36px] tracking-[-0.48px] text-fg md:text-[48px] md:leading-[48px]">
             {item.title[lang]}
           </h1>
@@ -81,7 +82,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/projects/[
         {item.quote && !item.nda && <Blocks blocks={[item.quote]} locale={lang} />}
 
         {visibleSections.map((section) => (
-          <section key={section.title.en} className="flex flex-col gap-6">
+          <section key={section.title.en} data-reveal className="flex flex-col gap-6">
             <h2 className="text-2xl font-semibold leading-7 text-fg">{section.title[lang]}</h2>
             <Blocks blocks={section.blocks} locale={lang} />
           </section>
@@ -96,6 +97,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/projects/[
       </div>
 
       <CaseNav prev={prev} next={next} locale={lang} />
+      <ZoomImages />
     </article>
   );
 }
@@ -126,7 +128,7 @@ function NdaNotice({ locale }: { locale: Locale }) {
 
 function CaseNav({ prev, next, locale }: { prev?: Case; next?: Case; locale: Locale }) {
   return (
-    <nav className="mx-auto flex w-full max-w-[800px] flex-col gap-4 px-4 py-8 md:flex-row md:items-stretch">
+    <nav data-reveal className="mx-auto flex w-full max-w-[800px] flex-col gap-4 px-4 py-8 md:flex-row md:items-stretch">
       {prev && (
         <Link
           href={`/${locale}/projects/${prev.slug}`}

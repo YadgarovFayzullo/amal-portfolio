@@ -3,8 +3,10 @@ import { Geist, Literata, Poppins } from "next/font/google";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import { Cursor } from "@/components/cursor";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { themeScript } from "@/components/theme";
 import { site } from "@/content/site";
 import { hasLocale, locales } from "@/lib/i18n";
@@ -62,6 +64,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header locale={lang} />
         <main className="flex-1">{children}</main>
         <Footer locale={lang} />
+        <ScrollReveal />
+        <Cursor />
       </body>
     </html>
   );

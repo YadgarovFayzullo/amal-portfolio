@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n";
 
 export function ProjectCard({ item, locale }: { item: Case; locale: Locale }) {
   return (
-    <Link href={`/${locale}/projects/${item.slug}`} className="group flex flex-col items-center gap-2">
+    <Link href={`/${locale}/projects/${item.slug}`} data-cursor="view" className="group flex flex-col items-center gap-2">
       <div className="relative w-full overflow-hidden rounded-[26px]">
         <ProjectArt slug={item.slug} variant="card" tags={item.tags} />
         {/* Фирменный баннер из макета: проявляется при наведении. */}

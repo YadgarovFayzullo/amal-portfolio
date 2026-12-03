@@ -8,6 +8,7 @@ export default function NotFound() {
       <p className="text-2xl font-medium text-secondary">{site.ui.notFound.ru}</p>
       <Link
         href="/"
+        data-cursor="solid"
         className="rounded-[26px] bg-accent px-8 py-4 text-base font-semibold text-white"
       >
         {site.ui.toHome.ru}

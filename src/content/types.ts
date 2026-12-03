@@ -55,6 +55,7 @@ export type Block =
 export type Section = { title: Text; blocks: Block[] };
 
 export type CaseSlug =
+  | "docmaxxing"
   | "mary-ai"
   | "finarum"
   | "ipoteka-bank"

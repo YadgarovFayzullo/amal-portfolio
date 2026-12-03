@@ -1,4 +1,5 @@
 import type { Case, CaseSlug } from "../types";
+import { docmaxxing } from "./docmaxxing";
 import { finarum } from "./finarum";
 import { hammersmith } from "./hammersmith";
 import { ipotekaBank } from "./ipoteka-bank";
@@ -8,7 +9,7 @@ import { remoutly } from "./remoutly";
 import { uzumBank } from "./uzum-bank";
 
 /** Порядок кейсов на сайте и в навигации «предыдущий / следующий». */
-export const cases: Case[] = [maryAi, finarum, ipotekaBank, hammersmith, qrtifact, uzumBank, remoutly];
+export const cases: Case[] = [docmaxxing, maryAi, finarum, ipotekaBank, hammersmith, qrtifact, uzumBank, remoutly];
 
 /** Сколько карточек видно на главной до «Показать все проекты». */
 export const featuredCount = 6;

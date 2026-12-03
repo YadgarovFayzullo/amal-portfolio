@@ -11,12 +11,12 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
   const visible = expanded ? cases : cases.slice(0, featuredCount);
 
   return (
-    <section className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 py-10 md:gap-8 md:px-50 md:py-16">
+    <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-4 py-10 md:gap-8 md:px-50 md:py-16">
       <h2 className="text-2xl font-medium leading-7 text-fg md:text-[32px] md:leading-9">
         {site.ui.projects[locale]}
       </h2>
 
-      <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+      <div data-reveal className="grid gap-6 md:grid-cols-2 md:gap-8">
         {visible.map((item) => (
           <ProjectCard key={item.slug} item={item} locale={locale} />
         ))}

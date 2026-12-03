@@ -9,6 +9,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
+  // Тайминги стартовой анимации: аватар → «product designer» → заголовок по словам → теги → кнопка.
+  const focusStart = LEAD_START + wordCount(site.hero.lead[lang]) * WORD_STEP + 0.1;
+  const buttonStart = focusStart + wordCount(site.hero.focus[lang]) * WORD_STEP + 0.1;
+
   return (
     <>
       <section className="mx-auto flex w-full max-w-[1440px] items-center justify-center px-4 pb-8 pt-10 md:px-20 md:pb-8 md:pt-14">
@@ -17,13 +21,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <img
               src="/img/home/avatar.webp"
               alt={site.name[lang]}
-              className="size-[152px] rounded-2xl object-cover"
+              className="intro size-[152px] rounded-2xl object-cover"
+              style={introDelay(0)}
             />
             <div className="flex flex-col items-center gap-2">
-              <p className="font-display text-[48px] leading-[52px] tracking-[-0.64px] text-[#21201c] dark:text-white md:text-[64px] md:leading-[64px]">
+              <p style={introDelay(0.15)} className="intro font-display text-[48px] leading-[52px] tracking-[-0.64px] text-[#21201c] dark:text-white md:text-[64px] md:leading-[64px]">
                 product
               </p>
-              <p className="rounded-lg bg-accent-soft px-2 font-pixel text-[48px] leading-[52px] tracking-[-0.64px] text-[#21201c] dark:text-white md:text-[64px] md:leading-[64px]">
+              <p style={introDelay(0.25)} className="intro rounded-lg bg-accent-soft px-2 font-pixel text-[48px] leading-[52px] tracking-[-0.64px] text-[#21201c] dark:text-white md:text-[64px] md:leading-[64px]">
                 designer
               </p>
             </div>
@@ -31,10 +36,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
           <div className="flex flex-col items-center gap-2 text-center tracking-[-0.9px]">
             <h1 className="text-[26px] font-medium leading-8 text-fg md:text-4xl md:leading-10">
-              {site.hero.lead[lang]}
+              <Words text={site.hero.lead[lang]} start={LEAD_START} />
             </h1>
             <p className="text-2xl font-medium leading-7 text-subtle md:text-[32px] md:leading-9">
-              {site.hero.focus[lang]}
+              <Words text={site.hero.focus[lang]} start={focusStart} />
             </p>
           </div>
 
@@ -42,7 +47,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             href={contacts.telegram}
             target="_blank"
             rel="noreferrer"
-            className="rounded-[26px] bg-accent px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90"
+            style={introDelay(buttonStart)}
+            data-cursor="solid"
+            className="intro rounded-[26px] bg-accent px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90"
           >
             {site.ui.connect[lang]}
           </a>
@@ -51,7 +58,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <ProjectsSection locale={lang} />
 
-      <section className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-10 md:px-50 md:py-16">
+      <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-10 md:px-50 md:py-16">
         <div className="flex flex-col gap-4">
           <h2 className="text-2xl font-medium leading-7 text-fg">{site.ui.career[lang]}</h2>
           <CareerList items={career} locale={lang} />
@@ -65,4 +72,28 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Reviews locale={lang} />
     </>
   );
+}
+
+const LEAD_START = 0.4;
+const WORD_STEP = 0.03;
+
+function introDelay(seconds: number) {
+  return { animationDelay: `${seconds.toFixed(2)}s` };
+}
+
+function wordCount(text: string) {
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+/** Текст, который проявляется по словам: каждое слово выходит из размытия с небольшой задержкой. */
+function Words({ text, start }: { text: string; start: number }) {
+  const words = text.split(/\s+/).filter(Boolean);
+  return words.map((word, index) => (
+    <span key={index}>
+      <span className="intro-word" style={introDelay(start + index * WORD_STEP)}>
+        {word}
+      </span>
+      {index < words.length - 1 ? " " : null}
+    </span>
+  ));
 }

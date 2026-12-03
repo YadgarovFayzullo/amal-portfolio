@@ -30,6 +30,7 @@ function Phones({
             <img
               src={shot.src}
               alt=""
+              data-zoomable
               className={`aspect-[156/328] rounded-2xl object-cover ${
                 large ? "w-[136px] md:w-40" : "w-[132px] md:w-[156px]"
               }`}
@@ -52,7 +53,7 @@ function Screens({ items, locale, bleed }: { items: Shot[]; locale: Locale; blee
       <div className="flex min-w-max items-center gap-6 md:min-w-0">
         {items.map((shot, index) => (
           <figure key={`${shot.src}-${index}`} className="flex w-[220px] flex-col gap-4 md:w-auto md:flex-1">
-            <img src={shot.src} alt="" className="h-[124px] w-full object-contain md:h-[173px]" />
+            <img src={shot.src} alt="" data-zoomable className="h-[124px] w-full object-contain md:h-[173px]" />
             <Caption shot={shot} locale={locale} />
           </figure>
         ))}
@@ -66,7 +67,7 @@ function Wide({ items, locale }: { items: Shot[]; locale: Locale }) {
     <div className={`${surface} flex w-full flex-col gap-4 p-4 md:flex-row md:items-start`}>
       {items.map((shot, index) => (
         <figure key={`${shot.src}-${index}`} className="flex flex-1 flex-col gap-4 px-2 py-6">
-          <img src={shot.src} alt="" className="aspect-[156/87] w-full rounded-lg object-cover" />
+          <img src={shot.src} alt="" data-zoomable className="aspect-[156/87] w-full rounded-lg object-cover" />
           <Caption shot={shot} locale={locale} />
         </figure>
       ))}
@@ -93,12 +94,14 @@ function Devices({
               <img
                 src={item.desktop}
                 alt=""
+                data-zoomable
                 className="absolute left-0 top-0 object-cover"
                 style={{ width: "calc(var(--u) * 332)", height: "calc(var(--u) * 216)" }}
               />
               <img
                 src={item.mobile}
                 alt=""
+                data-zoomable
                 className="absolute object-cover"
                 style={{
                   left: "calc(var(--u) * 269.27)",

@@ -138,3 +138,159 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Плавное появление блоков при скролле (см. components/scroll-reveal.tsx). */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Стартовая анимация главного экрана: блоки и слова проявляются из размытия по очереди. */
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.intro,
+.intro-word {
+  animation: intro-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-word {
+  display: inline-block;
+}
+
+/* Хедер только проявляется: transform у него занят анимацией при скролле.
+   Fill-mode backwards: после окончания анимация снимается, иначе она отключает backdrop-filter (блюр) у плашки. */
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.intro-fade {
+  animation: intro-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro,
+  .intro-word,
+  .intro-fade {
+    animation: none;
+  }
+}
+
+/* Кастомный курсор (см. components/cursor.tsx). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+
+.cursor-dot,
+.cursor-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Круг перекрашивает то, что под ним, в два цвета: фон становится чёрным, текст белым.
+   Работает на любом фоне (белом, сиреневом, сером), без цветной инверсии. */
+.cursor-dot {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  -webkit-backdrop-filter: invert(1) grayscale(1) brightness(1.6) contrast(10);
+  backdrop-filter: invert(1) grayscale(1) brightness(1.6) contrast(10);
+  transform: scale(0.3);
+}
+
+.cursor[data-mode="link"] .cursor-dot {
+  transform: scale(1);
+}
+
+.cursor[data-mode="view"] .cursor-dot {
+  transform: scale(0);
+}
+
+/* На цветных кнопках со светлым текстом: без инверсии, цветной фон уходит в чёрный, белый текст остаётся белым. */
+.cursor[data-mode="solid"] .cursor-dot {
+  -webkit-backdrop-filter: grayscale(1) brightness(0.65) contrast(20);
+  backdrop-filter: grayscale(1) brightness(0.65) contrast(20);
+  transform: scale(1);
+}
+
+.cursor-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transform: scale(0);
+}
+
+.cursor[data-mode="view"] .cursor-view {
+  transform: scale(1);
+}
+
+.cursor[data-pressed="true"] .cursor-dot {
+  transform: scale(0.2);
+}
+
+.cursor[data-pressed="true"][data-mode="link"] .cursor-dot,
+.cursor[data-pressed="true"][data-mode="solid"] .cursor-dot {
+  transform: scale(0.85);
+}
+
+.cursor[data-pressed="true"][data-mode="view"] .cursor-view {
+  transform: scale(0.9);
+}
+
+/* Картинки кейса, которые открываются по клику (см. ZoomImages). */
+[data-zoomable] {
+  cursor: zoom-in;
+}
