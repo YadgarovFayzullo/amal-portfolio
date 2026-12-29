@@ -9,7 +9,7 @@ export const uzumBank: Case = {
   name: "Uzum Bank",
   subtitle: t(
     "How I reimagined the filter analysis flow of a major bank",
-    "Как я переосмыслили сценарий анализа фильтров крупного банка",
+    "Как я переосмыслил сценарий анализа фильтров крупного банка",
   ),
   tags: ["FinTech", "B2C", "mobile"],
   title: t(
@@ -17,8 +17,8 @@ export const uzumBank: Case = {
     "Uzum Bank — how I Rethought a Major Bank's Filter Analysis Scenario",
   ),
   intro: t(
-    "As a product designer, I redesigned the transaction filtering scenario at Uzum Bank — one of the largest online banks in Uzbekistan. I conducted 8 interviews, analyzed competitors' best practices, and designed a filter",
-    "Я как продуктовый дизайнер занимался редизайном сценария фильтрации транзакций в Uzum Bank — одном из крупнейших онлайн-банков Узбекистана. Провёл 8 интервью, проанализировал лучшие практики конкурентов и спроектировал фильтр",
+    "A redesign of transaction filtering at Uzum Bank: from 8 interviews to a prototype with a filter and a spending and income chart.",
+    "Редизайн фильтрации транзакций в Uzum Bank: от 8 интервью до прототипа с фильтром и диаграммой расходов и доходов.",
   ),
   role: t("Product Designer", "Product Designer"),
   team: [t("Designer", "Designer"), t("Mentor", "Mentor")],
@@ -29,22 +29,26 @@ export const uzumBank: Case = {
         {
           type: "p",
           text: t(
-            "Uzum Bank is one of the largest online banks in Uzbekistan. In the app, transactions can only be sorted by date — without categories, amounts, or periods. Users cannot understand the structure of their spending or quickly find a specific payment.",
-            "Uzum Bank — один из крупнейших онлайн-банков Узбекистана. В приложении транзакции можно отсортировать только по дате — без категорий, сумм и периодов. Пользователь не может понять структуру своих трат и быстро найти нужный платёж.",
+            "Uzum Bank is one of the largest online banks in Uzbekistan. In the app, transactions can only be sorted by date — there are no categories or amounts.",
+            "Uzum Bank — один из крупнейших онлайн-банков Узбекистана. В приложении транзакции можно отсортировать только по дате — без категорий и сумм.",
           ),
         },
-      ],
-    },
-    {
-      title: t("02 — Goals", "02 — Цели"),
-      blocks: [
+        {
+          type: "facts",
+          items: [
+            { value: t("8", "8"), label: t("user interviews", "интервью с пользователями") },
+            { value: t("3", "3"), label: t("banks benchmarked", "банка в бенчмарке") },
+            { value: t("2–5", "2–5"), label: t("minutes to find one transaction", "минут на поиск одной транзакции") },
+            { value: t("3", "3"), label: t("solutions in the final", "решения в финале") },
+          ],
+        },
         {
           type: "cards",
           cols: 2,
           items: [
             {
               icon: bulb,
-              title: t("Business Goals", "Бизнес цели"),
+              title: t("Business goals", "Бизнес-цели"),
               list: [
                 t("Retain users", "Удержать пользователей"),
                 t("Increase product value", "Повысить ценность продукта"),
@@ -53,10 +57,10 @@ export const uzumBank: Case = {
             },
             {
               icon: bulb,
-              title: t("User Goals", "Пользовательские цели"),
+              title: t("User goals", "Пользовательские цели"),
               list: [
                 t("Quickly find a transaction", "Быстро найти транзакцию"),
-                t("Control budget", "Контролировать бюджет"),
+                t("Control the budget", "Контролировать бюджет"),
                 t("Compare periods", "Сравнивать периоды"),
               ],
             },
@@ -65,92 +69,130 @@ export const uzumBank: Case = {
       ],
     },
     {
-      title: t("03 — Research", "03 — Исследования"),
+      title: t("02 — Problem", "02 — Проблема"),
       blocks: [
         {
           type: "p",
+          medium: true,
           text: t(
-            "I conducted 8 qualitative interviews with online banking users. The main question: how they analyze their spending and what prevents them from doing so in the app.",
-            "Я провёл 8 качественных интервью с пользователями онлайн-банков. Основной вопрос: как они анализируют свои траты и что мешает делать в приложении.",
+            "Users cannot see the structure of their spending or quickly find a payment.",
+            "Пользователь не видит структуру трат и не может быстро найти платёж.",
           ),
         },
-        { type: "image", src: img("00d56.webp"),
-          full: img("00d56-full.webp"), ratio: "800 / 438" },
-        {
-          type: "callout",
-          lines: [
-            t("Three key insights", "Три ключевых инсайта"),
-            t(
-              "Users rely on third-party apps (Excel, notes) — the bank doesn't cover the task",
-              "Пользователи используют сторонние приложения (Excel, заметки) — банк не закрывает задачу",
-            ),
-            t(
-              "Searching for a single transaction takes 2–5 minutes with a large number of operations",
-              "Поиск одной транзакции занимает 2–5 минут при большом количестве операций",
-            ),
-            t(
-              "Users want to see a total for a period, not a list",
-              "Пользователи хотят видеть сумму за период, а не список",
-            ),
-          ],
-        },
-      ],
-    },
-    {
-      title: t("04 — Best Practice", "04 — Best Practice"),
-      blocks: [
         {
           type: "p",
           text: t(
-            "I analyzed filters in Sber, T-Bank, and VTB. In all three, filtering is placed in a separate scenario. All of them offer spending categories with icons, period selection via calendar, and visualization. I took these patterns as a foundation and adapted them for Uzum Bank.",
-            "Я проанализировал фильтры в Сбере, Т-банке, ВТБ. Во всех трёх фильтрация вынесена в отдельный сценарий. Все они предлагают категории трат с иконками, выбор периода через календарь и визуализацию. Я взял эти паттерны за основу и адаптировав под Uzum Bank.",
+            "8 qualitative interviews: how people analyze their spending and what stops them from doing it in the app.",
+            "8 качественных интервью: как люди анализируют траты и что мешает делать это в приложении.",
           ),
         },
-        { type: "image", src: img("734d9.webp"),
-          full: img("734d9-full.webp"), ratio: "800 / 859" },
-      ],
-    },
-    {
-      title: t("05 — Prioritization and User Flow", "05 — Приоритизация и User Flow"),
-      blocks: [
         {
-          type: "lines",
+          type: "image",
+          src: img("00d56.webp"),
+          full: img("00d56-full.webp"),
+          ratio: "1600 / 876",
+          label: t("User segments", "Сегменты пользователей"),
+          labelSize: "sm",
+        },
+        {
+          type: "cards",
+          cols: 3,
           items: [
-            t(
-              "To evaluate hypotheses, I used ICE Score: Impact · Confidence · Ease.",
-              "Для оценки гипотез я использовал ICE Score: Impact · Confidence · Ease.",
-            ),
-            t(
-              "The final 3 solutions had the best value-to-complexity ratio.",
-              "В финал вошли 3 решения с наибольшим соотношением ценности к сложности.",
-            ),
+            {
+              num: "1",
+              text: t(
+                "Excel and notes instead of the bank: the app does not cover the task.",
+                "Excel и заметки вместо банка: приложение не закрывает задачу.",
+              ),
+            },
+            {
+              num: "2",
+              text: t(
+                "2–5 minutes to find one transaction when there are many operations.",
+                "2–5 минут на поиск одной транзакции, когда операций много.",
+              ),
+            },
+            {
+              num: "3",
+              text: t(
+                "People want a total for a period, not a list.",
+                "Нужна сумма за период, а не список.",
+              ),
+            },
           ],
         },
-        { type: "image", src: img("bc3d1.webp"),
-          full: img("bc3d1-full.webp"), ratio: "800 / 433" },
-        {
-          type: "callout",
-          lines: [
-            t("Three winners", "Три победителя"),
-            t("Spending and income chart — ICE: 1.5", "Диаграмма расходов и доходов — ICE: 1.5"),
-            t("Transaction categories — ICE: 1.5", "Категории транзакций — ICE: 1.5"),
-            t("Advanced filter — ICE: 3", "Расширенный фильтр — ICE: 3"),
-          ],
-        },
-        {
-          type: "p",
-          text: t(
-            "Before designing, I mapped out the flow: how the user opens filters, applies parameters, and sees the result.",
-            "Перед дизайном я прописал флоу: как пользователь открывает фильтры, применяет параметры и видит результат.",
-          ),
-        },
-        { type: "image", src: img("0ed22.webp"),
-          full: img("0ed22-full.webp"), ratio: "800 / 287", framed: "rounded" },
       ],
     },
     {
-      title: t("06 — Design Result", "06 — Дизайн результат"),
+      title: t("03 — Solution", "03 — Решение"),
       blocks: [
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Best practices", "Лучшие практики") },
+            {
+              type: "p",
+              text: t(
+                "In Sber, T-Bank and VTB filtering is a separate flow with icon categories, a calendar for the period and visualization. I adapted these patterns for Uzum Bank.",
+                "В Сбере, Т-Банке и ВТБ фильтрация — отдельный сценарий: категории с иконками, календарь для периода, визуализация. Адаптировал эти паттерны под Uzum Bank.",
+              ),
+            },
+            {
+              type: "image",
+              src: img("734d9.webp"),
+              full: img("734d9-full.webp"),
+              ratio: "1600 / 1747",
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Prioritization", "Приоритизация") },
+            {
+              type: "p",
+              text: t(
+                "Hypotheses were scored with ICE: Impact · Confidence · Ease. The three with the best value-to-complexity ratio made the final.",
+                "Оценил гипотезы по ICE: Impact · Confidence · Ease. В финал вошли три с лучшим соотношением ценности к сложности.",
+              ),
+            },
+            {
+              type: "image",
+              src: img("bc3d1.webp"),
+              full: img("bc3d1-full.webp"),
+              ratio: "1600 / 867",
+            },
+            {
+              type: "callout",
+              lines: [
+                t(
+                  "ICE: spending and income chart — 1.5, transaction categories — 1.5, advanced filter — 3.",
+                  "ICE: диаграмма расходов и доходов — 1.5, категории транзакций — 1.5, расширенный фильтр — 3.",
+                ),
+              ],
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("User Flow", "User Flow") },
+            {
+              type: "p",
+              text: t(
+                "Before designing, I mapped the path: open the filters, apply the parameters, see the result.",
+                "До дизайна прописал путь: открыть фильтры, применить параметры, увидеть результат.",
+              ),
+            },
+            {
+              type: "image",
+              src: img("0ed22.webp"),
+              full: img("0ed22-full.webp"),
+              ratio: "1600 / 574",
+              framed: "rounded",
+            },
+          ],
+        },
         {
           type: "group",
           blocks: [
@@ -166,15 +208,26 @@ export const uzumBank: Case = {
         {
           type: "group",
           blocks: [
-            { type: "subtitle", text: t("Before/After", "До/После") },
+            { type: "subtitle", text: t("Before and after", "До и после") },
+            {
+              type: "ps",
+              problem: t(
+                "One long list of operations and a filter by date only.",
+                "Сплошной список операций и фильтр только по дате.",
+              ),
+              solution: t(
+                "Income and expense totals above the list, a category on every operation, and a filter by type, period, category and amount.",
+                "Итоги доходов и расходов над списком, категория у каждой операции и фильтр по типу, периоду, категории и сумме.",
+              ),
+            },
             {
               type: "phones",
-              slot: 200,
+              bleed: true,
               items: [
-                { src: img("cdcdc.webp"), caption: t("Before", "До") },
-                { src: img("88cad.webp"), caption: t("After", "После") },
-                { src: img("5f3c0.webp"), caption: t("Before", "До") },
-                { src: img("834e9.webp"), caption: t("After", "После") },
+                { src: img("cdcdc.webp"), caption: t("Before: history", "До: история") },
+                { src: img("88cad.webp"), caption: t("After: history", "После: история") },
+                { src: img("5f3c0.webp"), caption: t("Before: filter", "До: фильтр") },
+                { src: img("834e9.webp"), caption: t("After: filter", "После: фильтр") },
               ],
             },
           ],
@@ -184,13 +237,24 @@ export const uzumBank: Case = {
           blocks: [
             {
               type: "subtitle",
-              text: t("Hypothesis: spending and income chart", "Гипотеза: диаграмма расходов и доходов"),
+              text: t("Spending and income chart", "Диаграмма расходов и доходов"),
+            },
+            {
+              type: "p",
+              text: t(
+                "An income / expenses switch, the total for the period and the share of each category.",
+                "Переключатель доходов и расходов, сумма за период и доли категорий.",
+              ),
             },
             {
               type: "phones",
-              large: true,
-              slot: 260,
-              items: [{ src: img("a0fd9.webp") }, { src: img("f49b5.webp") }, { src: img("e58da.webp") }],
+              bleed: true,
+              items: [
+                { src: img("a0fd9.webp"), caption: t("Income", "Доходы") },
+                // тот же экран, что f49b5, но со статус-баром, как у соседних
+                { src: img("8769c.webp"), caption: t("Expenses", "Расходы") },
+                { src: img("e58da.webp"), caption: t("Empty state", "Пустое состояние") },
+              ],
             },
           ],
         },
@@ -199,59 +263,69 @@ export const uzumBank: Case = {
           blocks: [
             {
               type: "subtitle",
-              text: t(
-                "Hypotheses: transaction categories and advanced filter",
-                "Гипотезы: категории транзакций и расширенный фильтр",
-              ),
+              text: t("Categories and advanced filter", "Категории и расширенный фильтр"),
             },
             {
               type: "phones",
-              large: true,
-              slot: 260,
-              spread: true,
-              items: [{ src: img("1e067.webp") }, { src: img("93c15.webp") }, { src: img("10694.webp") }],
+              bleed: true,
+              items: [
+                { src: img("93c15.webp"), caption: t("Filter", "Фильтр") },
+                { src: img("10694.webp"), caption: t("Period", "Период") },
+                { src: img("1e067.webp"), caption: t("Categories", "Категории") },
+              ],
             },
           ],
         },
       ],
     },
     {
-      title: t("05 — Result", "05 — Результат"),
+      title: t("04 — Result", "04 — Результат"),
       blocks: [
         {
-          type: "lines",
+          type: "p",
+          medium: true,
+          text: t(
+            "Three designers went through the prototype: the navigation is clear, the structure is logical.",
+            "Прототип прошли 3 дизайнера: навигация понятна, структура логична.",
+          ),
+        },
+        {
+          type: "p",
+          text: t("If the product had launched, I would measure:", "Если бы продукт запустился, я бы измерял:"),
+        },
+        {
+          type: "cards",
+          cols: 3,
           items: [
-            t(
-              "This project showed me how research changes design decisions. Without interviews, I would have only made “pretty filters.”",
-              "Этот проект показал мне, как исследование меняет дизайн-решения. Без интервью я бы сделал только «красивые фильтры»",
-            ),
-            t(
-              "The prototype was tested by 3 designers. The main feedback was that filter navigation is clear and the structure is logical.",
-              "Прототип прошли 3 дизайнера. Основной фидбек, что навигация по фильтрам понятна и структура логична.",
-            ),
-            t("If the product had launched, I would measure:", "Если бы продукт запустился, я бы измерял:"),
-            t(
-              "— transaction search time — hypothesis: reduction from 2–5 minutes to 30–60 seconds",
-              "— время поиска транзакции — гипотеза: снижение с 2–5 минут до 30–60 секунд",
-            ),
-            t(
-              "— % of users applying filters — target of 20–30% of active sessions",
-              "— % пользователей, применяющих фильтры — целевой показатель от 20–30% активных сессий",
-            ),
-            t(
-              "— churn to third-party apps (Excel, notes)",
-              "— отток в сторонние приложения (Excel, заметки)",
-            ),
+            {
+              num: "1",
+              text: t(
+                "Transaction search time. Hypothesis: from 2–5 minutes down to 30–60 seconds.",
+                "Время поиска транзакции. Гипотеза: с 2–5 минут до 30–60 секунд.",
+              ),
+            },
+            {
+              num: "2",
+              text: t(
+                "Share of users applying filters. Target: 20–30% of active sessions.",
+                "Долю пользователей с фильтрами. Цель: 20–30% активных сессий.",
+              ),
+            },
+            {
+              num: "3",
+              text: t(
+                "Churn to third-party apps: Excel and notes.",
+                "Отток в сторонние приложения: Excel и заметки.",
+              ),
+            },
           ],
         },
         {
-          type: "lines",
-          items: [
-            t("In the future, I would add:", "В будущем добавил бы:"),
-            t("spending limits", "лимиты на расходы"),
-            t("extended categories", "расширенные категории"),
-            t("testing with real users", "тестирование на реальных пользователях"),
-          ],
+          type: "p",
+          text: t(
+            "Without the interviews I would have made just “pretty filters”. Next: spending limits, extended categories and testing with real users.",
+            "Без интервью получились бы только «красивые фильтры». Дальше — лимиты на расходы, расширенные категории и тесты на реальных пользователях.",
+          ),
         },
       ],
     },

@@ -4,6 +4,7 @@ import type { CaseSlug } from "@/content/types";
 /**
  * Обложки проектов из макета. Каждая рисуется дважды:
  * в размерах карточки (504×400) и широкой обложки кейса (1200×460).
+ * Карточку можно растянуть по ширине (width): логотип остаётся в углу, а экраны сдвигаются к центру.
  */
 
 const OVERLAY = { mixBlendMode: "overlay" } as const;
@@ -48,16 +49,60 @@ function Label({
 
 /** card — карточка на главной, hover — её состояние при наведении, hero — обложка кейса. */
 type Variant = "card" | "hover" | "hero";
-type ArtProps = { variant: Variant; tags: string[] };
+type ArtProps = { variant: Variant; tags: string[]; tagLine?: string[]; width?: number };
 
-const geometry = {
-  card: { w: 504, h: 400, pad: 16 },
-  hover: { w: 504, h: 400, pad: 16 },
-  hero: { w: 1200, h: 460, pad: 32 },
-} as const;
+/** Цвет строки тегов: themed — по теме сайта (серая карточка), dark и light — для фирменного фона. */
+type Tone = "themed" | "dark" | "light";
+const toneColor: Record<Tone, string | undefined> = {
+  themed: undefined,
+  dark: "rgba(22, 23, 26, 0.62)",
+  light: "rgba(255, 255, 255, 0.88)",
+};
 
-function MaryArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+/**
+ * Строка тегов под логотипом («FoodTech / ERP / B2B»). Рисуется только на карточках главной (tagLine)
+ * и только на широких экранах: на узких обложка слишком мала, там теги остаются под карточкой.
+ */
+function TagLine({ items, x, y, tone, big }: { items?: string[]; x: number; y: number; tone: Tone; big?: boolean }) {
+  if (!items?.length) return null;
+  const size = big ? 13 : 11;
+  return (
+    <p
+      className={`absolute hidden items-center whitespace-nowrap font-pixel uppercase tracking-[0.04em] lg:flex ${tone === "themed" ? "text-muted" : ""}`}
+      style={{
+        left: u(x),
+        top: u(y),
+        gap: u(big ? 8 : 6),
+        fontSize: `max(${u(size)}, 9px)`,
+        lineHeight: `max(${u(size + 3)}, 12px)`,
+        color: toneColor[tone],
+      }}
+    >
+      {items.map((tag, index) => (
+        <span key={tag} className="flex items-center" style={{ gap: u(big ? 8 : 6) }}>
+          {index > 0 && (
+            <span aria-hidden className="opacity-50">
+              /
+            </span>
+          )}
+          {tag}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Ширина карточки в макете; координаты экранов на карточках заданы для неё. */
+const CARD_W = 504;
+
+/** Размеры холста. dx — на сколько сдвинуть экраны, чтобы они остались по центру растянутой карточки. */
+function geo(variant: Variant, width = CARD_W) {
+  if (variant === "hero") return { w: 1200, h: 460, pad: 32, dx: 0 };
+  return { w: width, h: 400, pad: 16, dx: (width - CARD_W) / 2 };
+}
+
+function MaryArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
@@ -101,13 +146,14 @@ function MaryArt({ variant, tags }: ArtProps) {
           Mary Ai
         </span>
       </div>
+      <TagLine items={tagLine} x={g.pad} y={hero ? 84 : 53} tone={brand ? "light" : "themed"} big={hero} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function FinarumArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function FinarumArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
@@ -121,13 +167,13 @@ function FinarumArt({ variant, tags }: ArtProps) {
         </>
       )}
       {hover && (
-        <Piece src="/img/finarum/watermark.svg" x={102} y={-22} w={430} h={430} style={OVERLAY} />
+        <Piece src="/img/finarum/watermark.svg" x={102 + g.dx} y={-22} w={430} h={430} style={OVERLAY} />
       )}
       {shots.map((src, i) => (
         <Piece
           key={src}
           src={src}
-          x={card ? 88 + i * 120.351 + 30.17 : 567 + i * 183.478 + 46}
+          x={card ? 88 + i * 120.351 + 30.17 + g.dx : 567 + i * 183.478 + 46}
           y={card ? 86.5 : 50.2}
           w={card ? 112.48 : 171.479}
           h={card ? 235.896 : 359.63}
@@ -156,13 +202,20 @@ function FinarumArt({ variant, tags }: ArtProps) {
           style={{ width: u(card ? 90 : 120), height: u(card ? 18 : 24) }}
         />
       </div>
+      <TagLine
+        items={tagLine}
+        x={g.pad + (card ? 4.5 : 6)}
+        y={hero ? 88 : 57}
+        tone={hover ? "dark" : "themed"}
+        big={hero}
+      />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function IpotekaArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function IpotekaArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hover = variant === "hover";
   const card = variant === "card";
   if (!card && !hover) {
@@ -170,13 +223,14 @@ function IpotekaArt({ variant, tags }: ArtProps) {
       <Art width={g.w} height={g.h} className="bg-[#48992a]">
         <Piece src="/img/ipoteka/0b7f2.svg" x={544} y={-113} w={656} h={666} />
         <Piece src="/img/ipoteka/0d1ff.svg" x={g.pad} y={g.pad} w={172.917} h={36.836} />
+        <TagLine items={tagLine} x={g.pad} y={82} tone="light" big />
         <Tags items={tags} pad={g.pad} />
       </Art>
     );
   }
   return (
     <Art width={g.w} height={g.h} className={hover ? "bg-[#48992a]" : "bg-surface"}>
-      {hover && <Piece src="/img/ipoteka/watermark.svg" contain x={87} y={-13} w={420} h={427} />}
+      {hover && <Piece src="/img/ipoteka/watermark.svg" contain x={87 + g.dx} y={-13} w={420} h={427} />}
       {hover ? (
         <Piece src="/img/ipoteka/logo-white.svg" contain x={16} y={16} w={170} h={36} />
       ) : (
@@ -192,7 +246,7 @@ function IpotekaArt({ variant, tags }: ArtProps) {
       <div
         className="absolute flex flex-col items-center justify-center bg-glass backdrop-blur-[10px]"
         style={{
-          left: u((504 - 140) / 2),
+          left: u((g.w - 140) / 2),
           top: u((400 - 140) / 2),
           width: u(140),
           height: u(140),
@@ -220,13 +274,14 @@ function IpotekaArt({ variant, tags }: ArtProps) {
           NDA
         </span>
       </div>
+      <TagLine items={tagLine} x={16} y={62} tone={hover ? "light" : "themed"} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function HammersmithArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function HammersmithArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = variant === "card";
@@ -247,7 +302,7 @@ function HammersmithArt({ variant, tags }: ArtProps) {
       {hover && (
         <Piece
           src="/img/hammersmith/watermark.svg"
-          x={504 - 92 - 412.5}
+          x={504 - 92 - 412.5 + g.dx}
           y={0}
           w={412.5}
           h={400}
@@ -259,7 +314,7 @@ function HammersmithArt({ variant, tags }: ArtProps) {
       <Piece
         src="/img/hammersmith/a8de7.webp"
         contain
-        x={hero ? 565.85 : 52}
+        x={hero ? 565.85 : 52 + g.dx}
         y={hero ? 38 : 71}
         w={hero ? 654.264 : 400}
         h={hero ? 422 : 258}
@@ -286,13 +341,14 @@ function HammersmithArt({ variant, tags }: ArtProps) {
           }}
         />
       )}
+      <TagLine items={tagLine} x={g.pad} y={hero ? 96 : 56} tone={card ? "themed" : "dark"} big={hero} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function QrtifactArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function QrtifactArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
@@ -305,12 +361,12 @@ function QrtifactArt({ variant, tags }: ArtProps) {
   return (
     <Art width={g.w} height={g.h} className={hover || hero ? "bg-[#f9e1e1]" : "bg-surface"}>
       {hero && <Piece src="/img/qrtifact/11f21.svg" x={167} y={-3} w={463} h={463} />}
-      {hover && <Piece src="/img/qrtifact/watermark.svg" x={132} y={-3} w={438} h={438} />}
+      {hover && <Piece src="/img/qrtifact/watermark.svg" x={132 + g.dx} y={-3} w={438} h={438} />}
       {(card ? shots.slice(0, 2) : shots).map((src, i) => (
         <Piece
           key={src}
           src={src}
-          x={card ? 199.5 + i * 145.12 : 315.1 + i * 219.153}
+          x={card ? 199.5 + i * 145.12 + g.dx : 315.1 + i * 219.153}
           y={card ? 55 : (460 - 425.571) / 2}
           w={card ? 138.077 : 202.921}
           h={card ? 289.577 : 425.571}
@@ -326,13 +382,14 @@ function QrtifactArt({ variant, tags }: ArtProps) {
         h={card ? 24 : 32}
         className={card && !hover ? "dark:invert" : ""}
       />
+      <TagLine items={tagLine} x={g.pad} y={hero ? 76 : 48} tone={hover || hero ? "dark" : "themed"} big={hero} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function UzumArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function UzumArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
@@ -364,7 +421,7 @@ function UzumArt({ variant, tags }: ArtProps) {
       />
       <Piece
         src="/img/uzum-bank/93c15.webp"
-        x={card ? 119.03 : 488}
+        x={card ? 119.03 + g.dx : 488}
         y={card ? 68 : 13}
         w={card ? 149.657 : 234.27}
         h={card ? 314.281 : 491.967}
@@ -372,25 +429,26 @@ function UzumArt({ variant, tags }: ArtProps) {
       />
       <Piece
         src="/img/uzum-bank/8769c.webp"
-        x={card ? 273.17 : 726}
+        x={card ? 273.17 + g.dx : 726}
         y={card ? 68 : 13}
         w={card ? 153.721 : 234.273}
         h={card ? 314.214 : 478.866}
       />
       <Piece
         src="/img/uzum-bank/fb2a9.webp"
-        x={card ? 317.93 : 865}
+        x={card ? 317.93 + g.dx : 865}
         y={card ? 138.22 : 120}
         w={card ? 208.5 : 317.756}
         h={card ? 173.835 : 264.926}
       />
+      <TagLine items={tagLine} x={g.pad} y={hero ? 108 : 52} tone={hover ? "dark" : "themed"} big={hero} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function RemoutlyArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function RemoutlyArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
@@ -417,7 +475,7 @@ function RemoutlyArt({ variant, tags }: ArtProps) {
         <Piece
           key={src}
           src={src}
-          x={card ? 77 + i * 139.628 : 486.7 + i * 226.428}
+          x={card ? 77 + i * 139.628 + g.dx : 486.7 + i * 226.428}
           y={card ? 65 : 76}
           w={card ? 135.628 : 205.428}
           h={card ? 284.442 : 430.829}
@@ -432,13 +490,14 @@ function RemoutlyArt({ variant, tags }: ArtProps) {
       ) : (
         <Piece src="/img/remoutly/logo.svg" contain x={32} y={32} w={233} h={48} />
       )}
+      <TagLine items={tagLine} x={g.pad} y={hero ? 92 : 54} tone={hover || hero ? "dark" : "themed"} big={hero} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
 }
 
-function DocMaxxingArt({ variant, tags }: ArtProps) {
-  const g = geometry[variant];
+function DocMaxxingArt({ variant, tags, tagLine, width }: ArtProps) {
+  const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
@@ -478,6 +537,7 @@ function DocMaxxingArt({ variant, tags }: ArtProps) {
           }}
         />
       </div>
+      <TagLine items={tagLine} x={g.pad} y={hero ? 86 : 54} tone={brand ? "dark" : "themed"} big={hero} />
       <Tags items={tags} pad={g.pad} />
     </Art>
   );
@@ -498,11 +558,17 @@ export function ProjectArt({
   slug,
   variant,
   tags,
+  tagLine,
+  width,
 }: {
   slug: CaseSlug;
   variant: Variant;
   tags: string[];
+  /** Теги строкой под логотипом — для карточек на главной. */
+  tagLine?: string[];
+  /** Ширина холста карточки в пикселях макета, если карточка шире стандартной (504). */
+  width?: number;
 }) {
   const Component = arts[slug];
-  return <Component variant={variant} tags={tags} />;
+  return <Component variant={variant} tags={tags} tagLine={tagLine} width={width} />;
 }

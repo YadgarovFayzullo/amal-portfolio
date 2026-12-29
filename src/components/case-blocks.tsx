@@ -16,14 +16,20 @@ function Phones({
   locale,
   large,
   spread,
+  bleed,
 }: {
   items: Shot[];
   locale: Locale;
   large?: boolean;
   spread?: boolean;
+  bleed?: boolean;
 }) {
   return (
-    <div className={`${surface} no-scrollbar w-full overflow-x-auto p-4 md:px-4 md:py-8`}>
+    <div
+      className={`${surface} no-scrollbar w-full overflow-x-auto p-4 md:px-4 md:py-8 ${
+        bleed ? "min-[1100px]:-mx-[120px] min-[1100px]:w-[calc(100%+240px)]" : ""
+      }`}
+    >
       <div className={`flex min-w-max gap-4 md:min-w-0 ${spread ? "md:justify-between" : "md:justify-center"}`}>
         {items.map((shot, index) => (
           <figure key={`${shot.src}-${index}`} className="flex flex-col items-center gap-2">
@@ -32,7 +38,11 @@ function Phones({
               alt=""
               data-zoomable
               className={`aspect-[156/328] rounded-2xl object-cover ${
-                large ? "w-[136px] md:w-40" : "w-[132px] md:w-[156px]"
+                bleed
+                  ? "w-[136px] md:w-40 min-[1100px]:w-[188px] min-[1100px]:rounded-[20px]"
+                  : large
+                    ? "w-[136px] md:w-40"
+                    : "w-[132px] md:w-[156px]"
               }`}
             />
             <Caption shot={shot} locale={locale} />
@@ -118,6 +128,80 @@ function Devices({
               {item.caption[locale]}
             </figcaption>
           )}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+const bleedWide = "min-[1100px]:-mx-[120px] min-[1100px]:w-[calc(100%+240px)]";
+
+/** Скриншоты в кейсах — мокапы 1600×1040 с прозрачным фоном и пустым полем сверху, поэтому верхний отступ меньше нижнего. */
+function Gallery({
+  items,
+  locale,
+  lead,
+  bleed,
+}: {
+  items: Shot[];
+  locale: Locale;
+  lead?: boolean;
+  bleed?: boolean;
+}) {
+  const first = lead ? items[0] : undefined;
+  const tiles = lead ? items.slice(1) : items;
+  const cols =
+    tiles.length === 1
+      ? "grid-cols-1"
+      : tiles.length === 2 || tiles.length === 4
+        ? "grid-cols-2"
+        : "grid-cols-2 md:grid-cols-3";
+
+  return (
+    <div className={`flex w-full flex-col gap-3 ${bleed ? bleedWide : ""}`}>
+      {first && (
+        <figure className={`${surface} flex flex-col items-center gap-3 px-4 pb-6 pt-1 md:px-12 md:pb-8 md:pt-2`}>
+          <img src={first.src} alt="" data-zoomable className="aspect-[20/13] w-full object-contain" />
+          <Caption shot={first} locale={locale} />
+        </figure>
+      )}
+      {tiles.length > 0 && (
+        <div className={`grid gap-3 ${cols}`}>
+          {tiles.map((shot, index) => (
+            <figure
+              key={`${shot.src}-${index}`}
+              className="flex flex-col gap-2 rounded-2xl bg-surface px-3 pb-4 pt-1 md:rounded-[24px] md:px-5 md:pb-5 md:pt-2"
+            >
+              <img src={shot.src} alt="" data-zoomable className="aspect-[20/13] w-full object-contain" />
+              <Caption shot={shot} locale={locale} />
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const psLabels = {
+  problem: { en: "Problem", ru: "Проблема" },
+  solution: { en: "Solution", ru: "Решение" },
+};
+
+/** Картинки 4:5 с телефоном на фоне: три в ряд шире текста, одна или две — в ширину текста. */
+function Shots({ items, locale }: { items: Shot[]; locale: Locale }) {
+  const wide = items.length >= 3;
+  const cols = items.length === 1 ? "sm:grid-cols-1" : wide ? "sm:grid-cols-3" : "sm:grid-cols-2";
+  return (
+    <div className={`grid w-full grid-cols-1 gap-3 ${cols} ${wide ? bleedWide : ""} ${items.length === 1 ? "mx-auto max-w-[420px]" : ""}`}>
+      {items.map((shot, index) => (
+        <figure key={`${shot.src}-${index}`} className="flex flex-col gap-2">
+          <img
+            src={shot.src}
+            alt=""
+            data-zoomable
+            className="aspect-[4/5] w-full rounded-2xl bg-surface object-cover md:rounded-[24px]"
+          />
+          <Caption shot={shot} locale={locale} />
         </figure>
       ))}
     </div>
@@ -225,7 +309,15 @@ function BlockView({ block, locale }: { block: Block; locale: Locale }) {
       return <Screens items={block.items} locale={locale} bleed={block.bleed} />;
 
     case "phones":
-      return <Phones items={block.items} locale={locale} large={block.large} spread={block.spread} />;
+      return (
+        <Phones
+          items={block.items}
+          locale={locale}
+          large={block.large}
+          spread={block.spread}
+          bleed={block.bleed}
+        />
+      );
 
     case "wide":
       return <Wide items={block.items} locale={locale} />;
@@ -278,6 +370,49 @@ function BlockView({ block, locale }: { block: Block; locale: Locale }) {
           </div>
         </div>
       );
+
+    case "facts": {
+      // Плитки всегда занимают всю ширину: две — пополам, как карточки рядом, три — на трети, от четырёх — по четыре в ряд.
+      const count = block.items.length;
+      const cols = count >= 4 ? "md:grid-cols-4" : count === 3 ? "md:grid-cols-3" : "";
+      const pad = count >= 4 ? "md:p-6" : "md:p-8";
+      return (
+        <dl className={`grid gap-3 ${count === 1 ? "" : "grid-cols-2"} ${cols}`}>
+          {block.items.map((fact, index) => (
+            <div key={index} className={`flex flex-col gap-2 rounded-2xl bg-surface p-5 ${pad}`}>
+              <dt className="order-2 text-sm font-medium leading-5 text-secondary">{fact.label[locale]}</dt>
+              <dd className="font-pixel text-[40px] leading-10 tracking-[-0.64px] text-fg-strong">
+                {fact.value[locale]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      );
+    }
+
+    case "ps":
+      return (
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="flex flex-col gap-3 rounded-2xl bg-surface p-6">
+            <span className="self-start rounded-lg bg-bg px-2 py-0.5 text-xs font-semibold uppercase leading-5 tracking-[0.4px] text-secondary">
+              {psLabels.problem[locale]}
+            </span>
+            <p className="text-base font-medium leading-5 text-fg">{block.problem[locale]}</p>
+          </div>
+          <div className="flex flex-col gap-3 rounded-2xl bg-tint/50 p-6 dark:bg-tint/30">
+            <span className="self-start rounded-lg bg-accent-soft px-2 py-0.5 text-xs font-semibold uppercase leading-5 tracking-[0.4px] text-[#21201c] dark:text-white">
+              {psLabels.solution[locale]}
+            </span>
+            <p className="text-base font-medium leading-5 text-fg">{block.solution[locale]}</p>
+          </div>
+        </div>
+      );
+
+    case "gallery":
+      return <Gallery items={block.items} locale={locale} lead={block.lead} bleed={block.bleed} />;
+
+    case "shots":
+      return <Shots items={block.items} locale={locale} />;
 
     case "callout":
       return (

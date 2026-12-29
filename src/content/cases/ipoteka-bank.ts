@@ -1,19 +1,7 @@
-import { t, type Text } from "@/lib/i18n";
-import type { Block, Case } from "../types";
+import { t } from "@/lib/i18n";
+import type { Case } from "../types";
 
 const img = (file: string) => `/img/ipoteka/${file}`;
-
-const problem = t("Problem:", "Проблема:");
-const done = t("What I did:", "Что делал:");
-const result = t("Result:", "Результат:");
-
-const story = (problemText: Text, doneText: Text, resultText: Text): Block[] => [
-  { type: "p", label: problem, text: problemText },
-  { type: "p", label: done, text: doneText },
-  { type: "p", label: result, text: resultText },
-];
-
-const webMobile = t("Web + Mobile", "Веб + мобилка");
 
 export const ipotekaBank: Case = {
   slug: "ipoteka-bank",
@@ -25,13 +13,13 @@ export const ipotekaBank: Case = {
     "Ipoteka Bank — one of the major banks in Uzbekistan",
   ),
   intro: t(
-    "Worked in a team of two designers (myself and a senior designer) on several bank products — from customer-facing services to internal HR tools. Was responsible for UX and UI on every assigned task.",
-    "Работал в команде из двух дизайнеров (я и старший дизайнер) над несколькими продуктами банка — от клиентских сервисов до внутренних HR-инструментов. Отвечал за UX и UI по каждой поставленной задаче.",
+    "Ipoteka Bank products, from customer-facing services to internal HR tools. I worked alongside a senior designer and owned UX and UI on my tasks.",
+    "Продукты Ipoteka Bank — от клиентских сервисов до внутренних HR-инструментов. Работал в паре со старшим дизайнером, отвечал за UX и UI своих задач.",
   ),
   role: t("Product Designer", "Product Designer"),
   team: [t("2 Designers", "2 Designers")],
-  // Кейс закрыт NDA: на сайте видна только первая глава. Уберите поле, чтобы открыть его целиком.
-  // Кейс целиком под NDA: показываем только вводную часть.
+  // Кейс целиком под NDA: все разделы скрыты, на сайте видна только вводная часть.
+  // Уберите поле, чтобы открыть кейс (тогда же появится и отзыв).
   nda: { visibleSections: 0 },
   quote: {
     type: "quote",
@@ -53,146 +41,284 @@ export const ipotekaBank: Case = {
   },
   sections: [
     {
-      title: t("01 — Credit Products Guide", "01 — Гид по кредитным продуктам"),
+      title: t("01 — Context", "01 — Контекст"),
       blocks: [
-        { type: "kicker", text: t("Mobile web form", "Мобильная веб-форма") },
-        ...story(
-          t(
-            "users called the bank for every question — buying a car, taking a large loan, saving with a deposit — even though these scenarios could be handled online. A form was needed on the website where a person could choose a product, calculate terms with a calculator, and submit an application without calling.",
-            "пользователи звонили в банк по каждому вопросу — купить авто, взять крупный кредит, накопить по вкладу — хотя эти сценарии можно закрыть онлайн. Нужна была форма на сайте, где человек сам выбирает продукт, считает условия на калькуляторе и оставляет заявку без звонка.",
-          ),
-          t(
-            "received the task from the senior designer with a problem description. Together we chose the widget structure — a unified guide with multiple scenarios (car purchase, large sums, savings) and the display format for the platform. Then I worked through UX, built the user flow, created several screen variations, and finalized the UI in the bank's visual style.",
-            "получил задачу от старшего дизайнера с описанием проблемы. Вместе выбрали структуру виджета — единый гид с несколькими сценариями (покупка авто, крупные суммы, накопления) и формат отображения под платформу. Дальше прорабатывал UX, собрал user flow, сделал несколько вариантов экранов и довёл до финального UI в стилистике банка.",
-          ),
-          t("the widget is live on the website and functioning.", "виджет в проде на сайте, функционирует."),
-        ),
-        { type: "flow", src: img("2c21a.webp"),
-          full: img("2c21a-full.webp"), label: t("User Flow", "User Flow") },
-        {
-          type: "phones",
-          slot: 200,
-          spread: true,
-          items: [
-            { src: img("3b252.webp"), caption: t("Home", "Главная") },
-            { src: img("d688f.webp"), caption: t("Car Purchase", "Покупка автомобиля") },
-            { src: img("90320.webp"), caption: t("Apartment Purchase", "Покупка квартиры") },
-            { src: img("f3127.webp"), caption: t("Recommendation", "Рекомендация") },
-          ],
-        },
-      ],
-    },
-    {
-      title: t("02 — Digital Queue", "02 — Электронная очередь"),
-      blocks: [
-        { type: "kicker", text: webMobile },
-        ...story(
-          t(
-            "customers at Ipotekabank branches were standing in live queues — the bank needed an appointment system to reduce crowds at branches and give people the ability to book a visit online from home.",
-            "клиенты филиалов Ipotekabank стояли в живых очередях — банку нужен был способ записи, который снизит толпы в отделениях и даст людям возможность бронировать визит онлайн, не выходя из дома.",
-          ),
-          t(
-            "received the task and under the guidance of the second designer built the entire appointment flow: from service selection to visit confirmation (service → branch on map → date and time → contact details → SMS code confirmation). Developed hypotheses for scenario steps, designed screens for web and mobile versions, and submitted for review.",
-            "получил задачу и под руководством второго дизайнера выстроил весь флоу записи: от выбора услуги до подтверждения визита (услуга → филиал на карте → дата и время → контактные данные → подтверждение по SMS-коду). Продумал гипотезы по шагам сценария, отрисовал экраны для веба и мобильной версии, сдал на проверку.",
-          ),
-          t(
-            "the flow is launched and working in production. After launch, the share of customers booking online instead of walk-in visits increased.",
-            "флоу запущен и работает в проде. После запуска выросла доля клиентов, которые записываются онлайн вместо визита без брони.",
-          ),
-        ),
-        {
-          type: "devices",
-          items: [
-            { desktop: img("a21e2.webp"), mobile: img("cedcf.webp"), caption: t("Service Selection", "Выбор услуги") },
-            { desktop: img("b123f.webp"), mobile: img("9730c.webp"), caption: t("Branch Selection", "Выбор филиала") },
-          ],
-        },
-      ],
-    },
-    {
-      title: t("03 — Benefits Cafeteria", "03 — Кафетерий льгот"),
-      blocks: [
-        { type: "kicker", text: t("Web (internal intranet)", "Веб (внутренний интранет)") },
-        ...story(
-          t(
-            "an employee benefits section didn't exist — it needed to be designed from scratch.",
-            "раздела с льготами для сотрудников не существовало — его нужно было спроектировать с нуля.",
-          ),
-          t(
-            "received the task from the senior designer, together we thought through the user flow. For management approval, we quickly assembled initial mockups using AI — this accelerated concept defense before designing. After approval, I designed both package sections — 'Basic Minimum' (available to all employees, mandatory, company-paid) and 'Luxury Maximum' (personal choice, loyalty points, flexible use) — and finalized both to production-ready UI.",
-            "получил задачу от старшего дизайнера, вместе продумали user flow. Для согласования с руководством быстро собрали первые макеты в нейросети — это ускорило защиту концепции ещё до отрисовки. После одобрения спроектировал оба раздела пакета — «Базовый минимум» (доступен всем сотрудникам, нельзя отказаться, оплачивает компания) и «Роскошный максимум» (персональный выбор, баллы лояльности, гибкое использование) — и довёл оба до финального UI.",
-          ),
-          t("both sections are live on the internal platform.", "оба раздела в проде на внутренней платформе."),
-        ),
-        {
-          type: "video",
-          src: "/video/ipoteka-benefits.mp4",
-          poster: img("prototype-poster.webp"),
-          ratio: "800 / 455",
-          bordered: true,
-        },
-      ],
-    },
-    {
-      title: t("04 — ESG Website", "04 — ESG-сайт"),
-      blocks: [
-        { type: "kicker", text: webMobile },
-        { type: "p", label: problem, text: t(
-          "the bank already had a website about ESG strategy and sustainable development, but the pages were outdated — large paragraphs of text were hard to read.",
-          "у банка уже был сайт про ESG-стратегию и устойчивое развитие, но страницы устарели — большие абзацы текста было тяжело читать.",
-        ) },
-        { type: "p", label: done, text: t(
-          "received the task with the site logic already defined, clarified details, and started designing. Created several article layout variations, added a related articles block at the bottom of the page, refined photos together with the senior designer. Designed web and mobile versions and handed off to development.",
-          "получил задачу с уже готовой логикой сайта, уточнил детали и занялся отрисовкой. Сделал несколько вариантов вёрстки статей, добавил блок переходов на другие статьи внизу страницы, вместе со старшим дизайнером доработал фотографии. Спроектировал веб и мобильную версии, передал в разработку.",
-        ) },
         {
           type: "p",
-          label: result,
-          text: t("the updated website is live at ", "обновлённый сайт функционирует по "),
+          text: t(
+            "Tasks came from the senior designer as a problem description. I took each one from user flow to final UI.",
+            "Задачи с описанием проблемы приходили от старшего дизайнера. Я вёл их от user flow до финального UI.",
+          ),
+        },
+        {
+          type: "facts",
+          items: [
+            { value: t("2", "2"), label: t("designers on the team", "дизайнера в команде") },
+            { value: t("5", "5"), label: t("products in this case", "продуктов в кейсе") },
+            { value: t("3", "3"), label: t("services for customers", "сервиса для клиентов") },
+            { value: t("2", "2"), label: t("internal tools", "внутренних инструмента") },
+          ],
+        },
+      ],
+    },
+    {
+      title: t("02 — Problem", "02 — Проблема"),
+      blocks: [
+        {
+          type: "p",
+          medium: true,
+          text: t(
+            "Customers and employees could not get things done online.",
+            "Клиенты и сотрудники не могли решить свои задачи онлайн.",
+          ),
+        },
+        {
+          type: "cards",
+          cols: 2,
+          items: [
+            {
+              title: t("Customers", "Клиенты"),
+              text: t(
+                "Called the bank with every question and stood in live queues at the branches.",
+                "Звонили в банк по каждому вопросу и стояли в живых очередях в филиалах.",
+              ),
+            },
+            {
+              title: t("Employees", "Сотрудники"),
+              text: t(
+                "There was no benefits section and no internal courses on the learning portal.",
+                "Раздела с льготами не существовало, внутренних курсов на портале не было.",
+              ),
+            },
+          ],
+        },
+        {
+          type: "callout",
+          lines: [
+            t(
+              "The task: move these scenarios online, on the bank's website and in its internal services.",
+              "Задача: закрыть эти сценарии онлайн — на сайте банка и во внутренних сервисах.",
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      title: t("03 — Solution", "03 — Решение"),
+      blocks: [
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Credit Products Guide", "Гид по кредитным продуктам") },
+            {
+              type: "ps",
+              problem: t(
+                "Buying a car, taking a large loan, saving with a deposit: customers called the bank about each of these.",
+                "Купить авто, взять крупный кредит, накопить по вкладу — по каждому вопросу клиенты звонили в банк.",
+              ),
+              solution: t(
+                "A guide in a mobile web form: a person picks a scenario, calculates the terms and applies without a call.",
+                "Гид в мобильной веб-форме: человек выбирает сценарий, считает условия на калькуляторе и оставляет заявку без звонка.",
+              ),
+            },
+            {
+              type: "flow",
+              src: img("2c21a.webp"),
+              full: img("2c21a-full.webp"),
+              label: t("User Flow", "User Flow"),
+            },
+            {
+              type: "phones",
+              bleed: true,
+              items: [
+                { src: img("3b252.webp"), caption: t("Home", "Главная") },
+                { src: img("d688f.webp"), caption: t("Car loan", "Автокредит") },
+                { src: img("90320.webp"), caption: t("Mortgage", "Ипотека") },
+                { src: img("f3127.webp"), caption: t("Recommendation", "Рекомендация") },
+              ],
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Digital Queue", "Электронная очередь") },
+            {
+              type: "ps",
+              problem: t(
+                "Customers stood in live queues. The bank needed online booking to relieve its branches.",
+                "Клиенты стояли в живых очередях. Банку нужна была онлайн-запись, чтобы разгрузить отделения.",
+              ),
+              solution: t(
+                "A booking flow for web and mobile: service → branch on a map → date and time → contact details → SMS confirmation.",
+                "Флоу записи для веба и мобильной версии: услуга → филиал на карте → дата и время → контакты → подтверждение по SMS.",
+              ),
+            },
+            {
+              type: "gallery",
+              bleed: true,
+              items: [
+                { src: img("a21e2.webp"), caption: t("Service selection", "Выбор услуги") },
+                { src: img("b123f.webp"), caption: t("Branch on a map", "Филиал на карте") },
+              ],
+            },
+            {
+              type: "phones",
+              bleed: true,
+              items: [
+                { src: img("cedcf.webp"), caption: t("Service selection", "Выбор услуги") },
+                { src: img("9730c.webp"), caption: t("Branch list", "Список филиалов") },
+              ],
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Benefits Cafeteria", "Кафетерий льгот") },
+            {
+              type: "ps",
+              problem: t(
+                "The intranet had no employee benefits section, so it was designed from scratch.",
+                "Раздела с льготами в интранете не существовало — проектировали с нуля.",
+              ),
+              solution: t(
+                "First mockups assembled with AI let us defend the concept to management before any detailed design. Then I took both packages to final UI.",
+                "Первые макеты собрали в нейросети и защитили концепцию перед руководством ещё до отрисовки. Затем я довёл оба пакета до финального UI.",
+              ),
+            },
+            {
+              type: "cards",
+              cols: 2,
+              items: [
+                {
+                  title: t("Basic Minimum", "Базовый минимум"),
+                  text: t(
+                    "For every employee, mandatory, paid by the company.",
+                    "Для всех сотрудников, отказаться нельзя, оплачивает компания.",
+                  ),
+                },
+                {
+                  title: t("Luxury Maximum", "Роскошный максимум"),
+                  text: t(
+                    "Personal choice, loyalty points, flexible use.",
+                    "Персональный выбор, баллы лояльности, гибкое использование.",
+                  ),
+                },
+              ],
+            },
+            {
+              type: "video",
+              src: "/video/ipoteka-benefits.mp4",
+              poster: img("prototype-poster.webp"),
+              ratio: "800 / 455",
+              bordered: true,
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("ESG Website", "ESG-сайт") },
+            {
+              type: "ps",
+              problem: t(
+                "The ESG strategy pages were outdated: long paragraphs of text were hard to read.",
+                "Страницы об ESG-стратегии устарели: большие абзацы текста было тяжело читать.",
+              ),
+              solution: t(
+                "Several article layouts, a related-articles block and reworked photos, for web and mobile.",
+                "Несколько вариантов вёрстки статей, блок переходов на другие статьи и доработанные фотографии — для веба и мобильной версии.",
+              ),
+            },
+            // feaf7 — не стандартный мокап 1600×1040, а композиция под блок devices, поэтому здесь не gallery.
+            {
+              type: "devices",
+              items: [
+                { desktop: img("feaf7.webp"), mobile: img("41ac3.webp"), caption: t("ESG Strategy", "ESG-стратегия") },
+                { desktop: img("bd1db.webp"), mobile: img("9d62b.webp"), caption: t("Sustainability Report", "Отчёт по устойчивости") },
+              ],
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Bilimkhona", "Билимхона") },
+            {
+              type: "ps",
+              problem: t(
+                "The Bilimkhona portal had no section with internal courses for employees.",
+                "На портале Билимхона не было раздела с внутренними курсами для сотрудников.",
+              ),
+              solution: t(
+                "A courses section that follows the structure and style of the live portal, on web and mobile.",
+                "Раздел курсов в структуре и стиле действующего портала: веб и мобильная версия.",
+              ),
+            },
+            {
+              type: "gallery",
+              bleed: true,
+              items: [
+                { src: img("3a836.webp"), caption: t("Hero", "Первый экран") },
+                { src: img("0dff8.webp"), caption: t("Getting access", "Как получить доступ") },
+              ],
+            },
+            {
+              type: "phones",
+              bleed: true,
+              items: [
+                { src: img("98e05.webp"), caption: t("Course tracks", "Направления курсов") },
+                { src: img("8052f.webp"), caption: t("What to expect", "Что вас ждёт") },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: t("04 — Result", "04 — Результат"),
+      blocks: [
+        {
+          type: "p",
+          medium: true,
+          text: t("All five products are live in production.", "Все пять продуктов работают в проде."),
+        },
+        {
+          type: "cards",
+          cols: 3,
+          items: [
+            {
+              num: "1",
+              text: t(
+                "After the queue launched, the share of customers who book online instead of walking in grew.",
+                "После запуска очереди выросла доля клиентов, которые записываются онлайн вместо визита без брони.",
+              ),
+            },
+            {
+              num: "2",
+              text: t(
+                "The credit guide runs on the bank's website, the benefits cafeteria on the internal platform.",
+                "Гид по кредитам работает на сайте банка, кафетерий льгот — на внутренней платформе.",
+              ),
+            },
+            {
+              num: "3",
+              text: t(
+                "Employees use the Bilimkhona courses section for training.",
+                "Раздел курсов Билимхоны сотрудники используют для обучения.",
+              ),
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: t("The updated ESG website is live at ", "Обновлённый ESG-сайт доступен по "),
           link: {
             href: "https://www.ipotekabank.uz/ru/about/esg/strategy/",
-            text: t("the link", "ссылке"),
+            text: t("this link", "ссылке"),
           },
         },
-        {
-          type: "devices",
-          items: [
-            { desktop: img("feaf7.webp"), mobile: img("41ac3.webp"), caption: t("ESG Strategy", "ESG-Стратегия") },
-            { desktop: img("bd1db.webp"), mobile: img("9d62b.webp"), caption: t("Sustainability Report", "Отчёт по устойчивости") },
-          ],
-        },
-      ],
-    },
-    {
-      title: t("05 — Bilimkhona", "05 — Билимхона"),
-      blocks: [
-        { type: "kicker", text: webMobile },
-        ...story(
-          t(
-            "the bank already had the Bilimkhon portal — it needed a section for internal employee courses to make training accessible directly on the platform.",
-            "у банка уже был портал Билимхон — нужно было добавить в него раздел с внутренними курсами для сотрудников, чтобы обучение было доступно прямо на платформе.",
-          ),
-          t(
-            "designed the courses section as part of the existing Bilimkhon website — matching the structure and style of the active portal. Was responsible for this section on web and mobile.",
-            "спроектировал раздел курсов как часть существующего сайта Билимхон — под структуру и стиль уже действующего портала. Отвечал за этот раздел на вебе и в мобильной версии.",
-          ),
-          t(
-            "the section is live in production, employees use it for training.",
-            "раздел в проде, сотрудники пользуются им для обучения.",
-          ),
-        ),
-        {
-          type: "devices",
-          items: [
-            { desktop: img("3a836.webp"), mobile: img("98e05.webp") },
-            { desktop: img("0dff8.webp"), mobile: img("8052f.webp") },
-          ],
-        },
-      ],
-    },
-    {
-      title: t("06 — My Takeaway", "06 — Мой итог"),
-      blocks: [
         {
           type: "cards",
           cols: 1,
@@ -200,8 +326,8 @@ export const ipotekaBank: Case = {
             {
               icon: img("56014.svg"),
               text: t(
-                "Working with a major fintech brand gave me an understanding of banking products from the inside — from customer-facing services to HR tools. I learned to design calculators with real business logic (interest rates, payments, limits) and to work under constrained and not always complete business requirements, defending solutions to management.",
-                "Опыт работы с крупным финтех-брендом дал понимание банковских продуктов изнутри — от клиентских сервисов до HR-инструментов. Научился проектировать калькуляторы с реальной бизнес-логикой (проценты, платежи, лимиты) и работать в условиях ограниченных и не всегда полных бизнес-требований, защищая решения перед руководством.",
+                "What I took away: calculators with real business logic (interest rates, payments, limits) and defending decisions to management when requirements are incomplete.",
+                "Что забрал себе: калькуляторы с реальной бизнес-логикой (проценты, платежи, лимиты) и умение защищать решения перед руководством при неполных требованиях.",
               ),
             },
           ],

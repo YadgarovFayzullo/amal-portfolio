@@ -6,13 +6,15 @@ import { ipotekaBank } from "./ipoteka-bank";
 import { maryAi } from "./mary-ai";
 import { qrtifact } from "./qrtifact";
 import { remoutly } from "./remoutly";
-import { uzumBank } from "./uzum-bank";
 
-/** Порядок кейсов на сайте и в навигации «предыдущий / следующий». */
-export const cases: Case[] = [docmaxxing, maryAi, finarum, ipotekaBank, hammersmith, qrtifact, uzumBank, remoutly];
+/**
+ * Порядок кейсов на сайте и в навигации «предыдущий / следующий».
+ * Uzum Bank показывается в блоке UI-работ (content/ui-works.ts); длинный разбор лежит в ./uzum-bank.ts и на сайт не выводится.
+ */
+export const cases: Case[] = [docmaxxing, maryAi, finarum, ipotekaBank, hammersmith, qrtifact, remoutly];
 
-/** Сколько карточек видно на главной до «Показать все проекты». */
-export const featuredCount = 6;
+/** Сколько карточек видно на главной до «Показать все проекты»: одна во всю ширину и два ряда по две. */
+export const featuredCount = 5;
 
 export const getCase = (slug: string) => cases.find((item) => item.slug === slug);
 

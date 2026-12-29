@@ -27,6 +27,7 @@ export const site = {
     projects: t("My projects", "Мои проекты"),
     showAll: t("Show all projects", "Показать все проекты"),
     showLess: t("Show less", "Показать меньше"),
+    uiWorks: t("UI works", "UI-работы"),
     career: t("Career path", "Пройденный путь"),
     education: t("Education", "Учеба"),
     reviewsBefore: t("From ", "От "),
@@ -87,8 +88,7 @@ export const career: CareerItem[] = [
     logo: { kind: "uzum" },
     name: t("Uzum Bank", "Uzum Bank"),
     role: t("Brand Marketing", "Brand Marketing"),
-    period: t("Present", "Present"),
-    uppercase: true,
+    period: t("2026", "2026"),
   },
   {
     logo: { kind: "hammersmith" },

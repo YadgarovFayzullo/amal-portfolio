@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getUiWork } from "@/content/ui-works";
 import { Blocks } from "@/components/case-blocks";
 import { Icon } from "@/components/icon";
 import { ProjectArt } from "@/components/project-art";
@@ -28,6 +29,8 @@ export default async function CasePage({ params }: PageProps<"/[lang]/projects/[
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
   const item = getCase(slug);
+  // Кейс, который переехал в UI-работы: старая ссылка ведёт на его новую страницу.
+  if (!item && getUiWork(slug)) redirect(`/${lang}/ui/${slug}`);
   if (!item) notFound();
 
   const { prev, next } = getNeighbours(item.slug);
@@ -128,11 +131,12 @@ function NdaNotice({ locale }: { locale: Locale }) {
 
 function CaseNav({ prev, next, locale }: { prev?: Case; next?: Case; locale: Locale }) {
   return (
-    <nav data-reveal className="mx-auto flex w-full max-w-[800px] flex-col gap-4 px-4 py-8 md:flex-row md:items-stretch">
+    // Две колонки: у первого и последнего кейса кнопка одна, но она остаётся в своей половине и того же размера.
+    <nav data-reveal className="mx-auto grid w-full max-w-[800px] gap-4 px-4 py-8 md:grid-cols-2">
       {prev && (
         <Link
           href={`/${locale}/projects/${prev.slug}`}
-          className="flex flex-1 flex-col gap-4 rounded-2xl bg-surface p-4 transition-opacity hover:opacity-80"
+          className="flex flex-col gap-4 rounded-2xl bg-surface p-4 transition-opacity hover:opacity-80 md:col-start-1"
         >
           <span className="text-xs font-medium leading-4 text-secondary">{site.ui.prevCase[locale]}</span>
           <span className="flex items-center gap-2 text-base font-semibold text-fg">
@@ -144,7 +148,7 @@ function CaseNav({ prev, next, locale }: { prev?: Case; next?: Case; locale: Loc
       {next && (
         <Link
           href={`/${locale}/projects/${next.slug}`}
-          className="flex flex-1 flex-col gap-4 rounded-2xl bg-surface p-4 transition-opacity hover:opacity-80"
+          className="flex flex-col gap-4 rounded-2xl bg-surface p-4 transition-opacity hover:opacity-80 md:col-start-2"
         >
           <span className="text-right text-xs font-medium leading-4 text-secondary">
             {site.ui.nextCase[locale]}

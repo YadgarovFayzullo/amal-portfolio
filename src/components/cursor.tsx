@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
  *   чтобы белый текст кнопки оставался белым.
  * Работает только на устройствах с мышью; на тачскринах остаётся обычное поведение.
  */
-const INTERACTIVE = "a, button, [role='button'], label, select, summary, [data-zoomable]";
+const INTERACTIVE = "a, button, [role='button'], label, select, summary, [data-zoomable], [data-cursor='grab']";
 const FOLLOW = 0.22;
 
 type Mode = "default" | "link" | "view" | "solid";

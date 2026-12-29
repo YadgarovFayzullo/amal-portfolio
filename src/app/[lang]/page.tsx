@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { CareerList } from "@/components/career";
+import { HeroStickers } from "@/components/hero-stickers";
 import { ProjectsSection } from "@/components/projects-section";
 import { Reviews } from "@/components/reviews";
+import { UiWorksSection } from "@/components/ui-works-section";
 import { career, contacts, education, site } from "@/content/site";
 import { hasLocale } from "@/lib/i18n";
 
@@ -16,13 +18,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       {/* Первый экран занимает всю высоту окна за вычетом шапки, чтобы блок проектов начинался ниже сгиба. */}
-      <section className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-[1440px] items-center justify-center px-4 pb-10 pt-10 md:min-h-[calc(100svh-5rem)] md:px-20 md:pb-14 md:pt-14">
+      <section className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-[1440px] items-center justify-center px-4 pb-10 pt-10 md:min-h-[calc(100svh-5rem)] md:px-20 md:pb-14 md:pt-14">
         <div className="flex w-full max-w-[800px] flex-col items-center">
           <div className="flex flex-col items-center gap-4">
             <img
               src="/img/home/avatar.webp"
               alt={site.name[lang]}
-              className="intro size-[152px] rounded-2xl object-cover"
+              className="intro size-[112px] rounded-2xl object-cover md:size-[152px]"
               style={introDelay(0)}
             />
             <div className="flex flex-col items-center gap-2">
@@ -50,22 +52,26 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             rel="noreferrer"
             style={introDelay(buttonStart)}
             data-cursor="solid"
-            className="intro mt-10 rounded-[26px] bg-accent px-8 py-4 text-base font-semibold text-white transition-opacity hover:opacity-90 md:mt-12"
+            className="btn-3d intro mt-10 md:mt-12"
           >
-            {site.ui.connect[lang]}
+            {/* Сама кнопка — внутренний блок: у ссылки transform занят стартовой анимацией. */}
+            <span className="btn-3d-face">{site.ui.connect[lang]}</span>
           </a>
         </div>
+        <HeroStickers />
       </section>
 
       <ProjectsSection locale={lang} />
 
-      <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-10 md:px-50 md:py-16">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-2xl font-medium leading-7 text-fg">{site.ui.career[lang]}</h2>
+      <UiWorksSection locale={lang} />
+
+      <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-4 py-10 md:gap-16 md:px-50 md:py-16">
+        <div className="flex flex-col gap-6 md:gap-8">
+          <h2 className="text-center font-display text-[32px] leading-9 tracking-[-0.48px] text-fg md:text-[48px] md:leading-[52px]">{site.ui.career[lang]}</h2>
           <CareerList items={career} locale={lang} />
         </div>
-        <div className="flex flex-col gap-4">
-          <h2 className="text-2xl font-medium leading-7 text-fg">{site.ui.education[lang]}</h2>
+        <div className="flex flex-col gap-6 md:gap-8">
+          <h2 className="text-center font-display text-[32px] leading-9 tracking-[-0.48px] text-fg md:text-[48px] md:leading-[52px]">{site.ui.education[lang]}</h2>
           <CareerList items={education} locale={lang} divided={false} />
         </div>
       </section>

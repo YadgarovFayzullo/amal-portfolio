@@ -23,8 +23,11 @@ export type Block =
   | { type: "cards"; items: Card[]; cols?: 1 | 2 | 3 }
   /** Скриншоты десктопа в три колонки; bleed — блок шире текста на 120px с каждой стороны (четыре колонки). */
   | { type: "screens"; items: Shot[]; bleed?: boolean }
-  /** Мобильные экраны; slot — ширина ячейки в макете. */
-  | { type: "phones"; items: Shot[]; slot?: number; large?: boolean; spread?: boolean }
+  /**
+   * Мобильные экраны; slot — ширина ячейки в макете. bleed — блок шире текста на 120px с каждой стороны,
+   * телефоны в нём крупнее (до пяти в ряд).
+   */
+  | { type: "phones"; items: Shot[]; slot?: number; large?: boolean; spread?: boolean; bleed?: boolean }
   /** Широкие экраны POS в колонках. */
   | { type: "wide"; items: Shot[] }
   /** Десктоп + мобильная версия внахлёст (Ipoteka Bank). */
@@ -41,6 +44,20 @@ export type Block =
     }
   /** Изображение по центру серого блока с подписью сверху (User Flow). */
   | { type: "flow"; src: string; full?: string; label: Text }
+  /** Цифры проекта: крупное значение и подпись под ним. */
+  | { type: "facts"; items: { value: Text; label: Text }[] }
+  /** Пара «Проблема → Решение» в две колонки. */
+  | { type: "ps"; problem: Text; solution: Text }
+  /**
+   * Крупные экраны на сером фоне. lead — первый экран на всю ширину, остальные сеткой под ним;
+   * bleed — блок шире текста на 120px с каждой стороны.
+   */
+  | { type: "gallery"; items: Shot[]; lead?: boolean; bleed?: boolean }
+  /**
+   * Готовые картинки 4:5 — телефон на фоне (мини-кейсы). Три в ряд, блок шире текста на 120px с каждой стороны;
+   * одна или две картинки остаются в ширину текста.
+   */
+  | { type: "shots"; items: Shot[] }
   | { type: "callout"; lines: Text[] }
   | { type: "quote"; title: Text; paragraphs: Text[] }
   | { type: "link"; href: string; text: Text }

@@ -7,7 +7,7 @@ export function Reviews({ locale }: { locale: Locale }) {
       <div data-reveal className="flex flex-col gap-8 rounded-[32px] bg-surface px-6 py-10 md:flex-row md:items-stretch md:px-16 md:py-20">
         <h2 className="flex-1 self-start text-[32px] font-medium leading-[40px] tracking-[-0.48px] text-fg md:pr-16 md:text-[48px] md:leading-[48px]">
           {site.ui.reviewsBefore[locale]}
-          <span className="font-display font-semibold italic">{site.ui.reviewsAccent[locale]}</span>
+          <span className="font-display font-normal">{site.ui.reviewsAccent[locale]}</span>
           {site.ui.reviewsAfter[locale]}
         </h2>
 

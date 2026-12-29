@@ -3,7 +3,7 @@ import type { Block, Case } from "../types";
 
 const img = (file: string) => `/img/docmaxxing/${file}.webp`;
 
-/** Скриншот 1800×1125 с подписью сверху. */
+/** Скриншот 1800×1125 с подписью сверху: непрозрачный, поэтому не в gallery, а отдельным блоком с рамкой. */
 const shot = (file: string, label: Text): Block => ({
   type: "image",
   src: img(file),
@@ -23,274 +23,232 @@ export const docmaxxing: Case = {
     "DocMaxxing — from a developer-built site to a product",
   ),
   intro: t(
-    "DocMaxxing helps students check a text for signs of AI, rewrite it to sound human, format it and hand it in. I took a working product that programmers had built without a designer and, together with Claude, rebuilt its interface: UX first, then the visual style, then a separate landing page.",
-    "DocMaxxing помогает студентам проверить текст на признаки ИИ, переписать его «по-человечески», оформить и сдать работу. Я взял работающий продукт, который собрали программисты без дизайнера, и вместе с Claude пересобрал его интерфейс: сначала UX, потом визуальный стиль, потом отдельный лендинг.",
+    "DocMaxxing helps students check a text for signs of AI, rewrite it to sound human and format the paper. Together with Claude I rebuilt its interface.",
+    "DocMaxxing помогает студентам проверить текст на признаки ИИ, переписать его «по-человечески» и оформить работу. Вместе с Claude я пересобрал его интерфейс.",
   ),
   role: t("Product Designer", "Product Designer"),
   team: [t("Designer", "Designer"), t("Developers", "Developers"), t("Claude", "Claude")],
   sections: [
     {
-      title: t("01 — Starting point", "01 — Исходная точка"),
+      title: t("01 — Context", "01 — Контекст"),
       blocks: [
-        {
-          type: "cards",
-          cols: 2,
-          items: [
-            { title: t("5 weeks", "5 недель"), text: t("Oct 22 — Nov 24, 2026", "22 окт. — 24 нояб. 2026") },
-            { title: t("20+", "20+"), text: t("screens and states", "экранов и состояний") },
-            { title: t("170+", "170+"), text: t("iterations with Claude", "итераций с Claude") },
-            { title: t("2 themes", "2 темы"), text: t("light and dark", "светлая и тёмная") },
-          ],
-        },
         {
           type: "p",
           text: t(
-            "The product already worked and made money, but the interface had been put together by the programmers themselves. The features were there, the logic for the user was not.",
-            "Продукт уже работал и приносил деньги, но интерфейс собирали сами программисты. Функции были, а логики для пользователя не было.",
+            "The product already worked and made money, but the programmers had put the interface together themselves, without a designer.",
+            "Продукт уже работал и приносил деньги, но интерфейс программисты собрали сами, без дизайнера.",
           ),
         },
         {
-          type: "list",
+          type: "facts",
           items: [
-            t(
-              "A dark screen with a blue accent and a dozen ungrouped items in the sidebar.",
-              "Тёмный экран с синим акцентом и десятком пунктов в сайдбаре без группировки.",
-            ),
-            t(
-              "The price in credits is visible before the value: “Cost 25 → 12 Credits” right above the field.",
-              "Цена в кредитах видна раньше, чем польза: «Cost 25 → 12 Credits» прямо над полем.",
-            ),
-            t(
-              "Native “Choose File” buttons, neighbouring tools look different.",
-              "Нативные кнопки «Choose File», разный вид у соседних инструментов.",
-            ),
-            t(
-              "While the service processes the text, the user sees only a spinner.",
-              "Пока сервис обрабатывает текст, пользователь видит только крутящийся кружок.",
-            ),
+            { value: t("5", "5"), label: t("weeks: Oct 22 — Nov 24, 2026", "недель: 22 окт. — 24 нояб. 2026") },
+            { value: t("20+", "20+"), label: t("screens and states", "экранов и состояний") },
+            { value: t("170+", "170+"), label: t("iterations with Claude", "итераций с Claude") },
+            { value: t("2", "2"), label: t("themes: light and dark", "темы: светлая и тёмная") },
           ],
         },
-        shot(
-          "before-humanizer",
-          t(
-            "Before — Humanizer: a field, a “Paste text / File” switch and the price in credits",
-            "Было — Humanizer: поле, переключатель «Paste text / File» и цена в кредитах",
-          ),
-        ),
-        shot(
-          "before-turnitin",
-          t(
-            "Before — Turnitin check: the first thing the user sees is 300 credits per upload",
-            "Было — проверка Turnitin: первое, что видит пользователь, — 300 кредитов за загрузку",
-          ),
-        ),
       ],
     },
     {
-      title: t("02 — Moved the site locally and started with UX", "02 — Перенёс сайт локально и начал с UX"),
+      title: t("02 — Problem", "02 — Проблема"),
       blocks: [
         {
           type: "p",
+          medium: true,
           text: t(
-            "Together with Claude I moved the interface into a local prototype: one HTML file, mock data, a state switcher. We didn’t touch the visuals yet — first we fixed the logic on the old interface.",
-            "Вместе с Claude я перенёс интерфейс в локальный прототип: один HTML-файл, моковые данные, переключатель состояний. Визуал пока не трогали, сначала чинили логику на старом интерфейсе.",
+            "The features were there, the logic for the user was not.",
+            "Функции были, а логики для пользователя не было.",
           ),
         },
+        shot("before-humanizer", t("Before — Humanizer", "Было — Humanizer")),
+        shot("before-turnitin", t("Before — Turnitin check", "Было — проверка Turnitin")),
         {
-          type: "list",
-          items: [
+          type: "callout",
+          lines: [
             t(
-              "Grouped the navigation by task: Check & improve, Write, Format & review.",
-              "Сгруппировал навигацию по задачам: Check & improve, Write, Format & review.",
-            ),
-            t(
-              "Linked the tools into one flow: check for AI → rewrite → check again.",
-              "Связал инструменты в один сценарий: проверить на ИИ → переписать → проверить ещё раз.",
-            ),
-            t(
-              "Moved price and limits from the centre of the screen to a calm counter at the top.",
-              "Перенёс цену и лимиты из центра экрана в спокойный счётчик сверху.",
-            ),
-            t(
-              "Worked out empty states, errors, limits and the first launch.",
-              "Продумал пустые состояния, ошибки, лимиты и первый запуск.",
+              "The task: rebuild the interface of a live product — UX first, then the visuals, then a landing page.",
+              "Задача: пересобрать интерфейс работающего продукта — сначала UX, потом визуал, потом лендинг.",
             ),
           ],
         },
-        {
-          type: "p",
-          text: t(
-            "This way every decision could be tried right away instead of being discussed in words.",
-            "Так каждое решение можно было сразу «потрогать», а не обсуждать на словах.",
-          ),
-        },
       ],
     },
     {
-      title: t("03 — Found the style in Figma", "03 — Нашёл стилистику в Figma"),
+      title: t("03 — Solution", "03 — Решение"),
       blocks: [
         {
-          type: "p",
-          text: t(
-            "Once the flows settled, I drew several key screens in Figma: the dashboard, Humanizer, the detector, pricing. The goal wasn’t to draw everything but to define the language: typography, radii, density, the accent colour and how cards behave.",
-            "Когда сценарии устоялись, я отрисовал в Figma несколько ключевых экранов: дашборд, Humanizer, детектор, тарифы. Задача была не нарисовать всё, а определить язык: типографику, радиусы, плотность, цвет акцента и как ведут себя карточки.",
-          ),
-        },
-        {
-          type: "image",
-          src: img("figma"),
-          ratio: "2000 / 1164",
-          label: t("Key screens in Figma", "Ключевые экраны в Figma"),
-          labelSize: "sm",
-          framed: "rounded",
-        },
-      ],
-    },
-    {
-      title: t("04 — Made the new UI the main one", "04 — Сделал новый UI основным"),
-      blocks: [
-        {
-          type: "p",
-          text: t(
-            "Then I loaded the ready-made HeroUI design system and my Figma screens into Claude. Based on them we moved the whole prototype to the new interface: colour tokens, light and dark themes, Lucide and Solar icons, unified fields, buttons and tabs.",
-            "Дальше я загрузил в Claude готовую дизайн-систему HeroUI и свои экраны из Figma. По ним мы перевели весь прототип на новый интерфейс: токены цветов, светлая и тёмная темы, иконки Lucide и Solar, единые поля, кнопки и вкладки.",
-          ),
-        },
-        shot(
-          "after-humanizer",
-          t(
-            "After — Humanizer: source and result side by side, changed sentences highlighted in green",
-            "Стало — Humanizer: исходник и результат рядом, изменённые предложения подсвечены зелёным",
-          ),
-        ),
-        shot(
-          "after-detector",
-          t(
-            "After — the detector shows exactly which sentences look like AI and offers to rewrite them",
-            "Стало — детектор показывает, какие именно предложения похожи на ИИ, и сразу предлагает их переписать",
-          ),
-        ),
-      ],
-    },
-    {
-      title: t("05 — Polishing the details", "05 — Шлифовка мелочей"),
-      blocks: [
-        {
-          type: "p",
-          text: t(
-            "The longest part. There were a lot of small fixes, and they are what made the product feel whole. A few examples:",
-            "Самая длинная часть. Мелких правок было очень много, и именно они сделали продукт цельным. Несколько примеров:",
-          ),
-        },
-        {
-          type: "cards",
-          cols: 2,
-          items: [
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("UX first, on the old interface", "Сначала UX — на старом интерфейсе") },
             {
-              title: t("Waiting without a spinner", "Ожидание без кружка"),
+              type: "p",
               text: t(
-                "The backend can’t stream text, so while processing a highlight runs over the source and a progress bar fills at the top right.",
-                "Бэкенд не умеет отдавать текст потоком, поэтому пока идёт обработка, по исходнику бежит подсветка, а справа сверху заполняется полоса с процентом.",
+                "I moved the interface into a local prototype: one HTML file, mock data, a state switcher.",
+                "Перенёс интерфейс в локальный прототип: один HTML-файл, моковые данные, переключатель состояний.",
               ),
             },
             {
-              title: t("Full-screen tool", "Окно на весь экран"),
-              text: t(
-                "Removed the welcome block from the dashboard: the tool opens right away, Humanizer and detector got wider and taller.",
-                "Убрал приветственный блок с дашборда: инструмент открывается сразу, окна Humanizer и детектора стали шире и выше.",
+              type: "ps",
+              problem: t(
+                "A dozen ungrouped items in the sidebar.",
+                "Десяток пунктов в сайдбаре без группировки.",
+              ),
+              solution: t(
+                "Navigation is grouped by task, and the tools form one flow: check for AI → rewrite → check again.",
+                "Навигация сгруппирована по задачам, а инструменты связаны в сценарий: проверить на ИИ → переписать → проверить ещё раз.",
               ),
             },
             {
-              title: t("Headings in text", "Заголовки в тексте"),
-              text: t(
-                "Headings and lists survive pasting from Word and Google Docs — and stay in the result.",
-                "При вставке из Word и Google Docs сохраняются заголовки и списки, и в результате тоже.",
+              type: "ps",
+              problem: t(
+                "The price in credits shows up before the value: “Cost 25 → 12 Credits” right next to the input.",
+                "Цена в кредитах видна раньше пользы: «Cost 25 → 12 Credits» рядом с полем ввода.",
               ),
-            },
-            {
-              title: t("File upload", "Загрузка файла"),
-              text: t(
-                "One upload pattern across all tools instead of native “Choose File”.",
-                "Один и тот же способ загрузки во всех инструментах вместо нативных «Choose File».",
-              ),
-            },
-            {
-              title: t("Page weight", "Вес страницы"),
-              text: t(
-                "Moved landing screenshots out of the code: 1.47 MB → 0.85 MB.",
-                "Вынес скриншоты лендинга из кода: 1,47 МБ → 0,85 МБ.",
-              ),
-            },
-            {
-              title: t("Referral contest", "Конкурс рефералов"),
-              text: t(
-                "A $2,500 giveaway banner, a dashboard card and a rules page.",
-                "Полоса розыгрыша $2,500, карточка на дашборде и страница правил.",
+              solution: t(
+                "Price and limits moved from the centre of the screen to a calm counter at the top.",
+                "Цена и лимиты переехали из центра экрана в спокойный счётчик сверху.",
               ),
             },
           ],
         },
-        shot(
-          "after-wait",
-          t(
-            "Waiting in Humanizer: the current sentence is highlighted, processed ones are dimmed, progress at the top right",
-            "Ожидание в Humanizer: текущее предложение подсвечено, обработанное приглушено, полоса прогресса справа сверху",
-          ),
-        ),
-      ],
-    },
-    {
-      title: t("06 — A separate landing page", "06 — Отдельный лендинг"),
-      blocks: [
         {
-          type: "p",
-          text: t(
-            "As the last step, Claude and I built the landing page. The key thing on it is a free tool right in the first screen: three tries without sign-up, so people see the result before being asked to pay. Below — the tools block, pricing, FAQ, the giveaway banner and the blog.",
-            "Последним шагом с Claude собрали лендинг. Главное на нём — бесплатный инструмент прямо в первом экране: три попытки без регистрации, чтобы человек увидел результат до того, как его попросят заплатить. Ниже — блок инструментов, тарифы, FAQ, полоса розыгрыша и блог.",
-          ),
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Style in Figma", "Стиль в Figma") },
+            {
+              type: "p",
+              text: t(
+                "A few key screens defined the language: typography, radii, density, the accent colour and how cards behave.",
+                "Несколько ключевых экранов задали язык: типографику, радиусы, плотность, цвет акцента и поведение карточек.",
+              ),
+            },
+            {
+              type: "image",
+              src: img("figma"),
+              ratio: "2000 / 1164",
+              label: t("Key screens in Figma", "Ключевые экраны в Figma"),
+              labelSize: "sm",
+              framed: "rounded",
+            },
+          ],
         },
-        shot(
-          "before-pricing",
-          t(
-            "Before — getting to know the product started with pricing in credits",
-            "Было — знакомство с продуктом начиналось с тарифов в кредитах",
-          ),
-        ),
-        shot(
-          "after-landing",
-          t(
-            "After — it starts with a free try: “2 of 3 tries left”",
-            "Стало — с бесплатной попытки: «2 of 3 tries left»",
-          ),
-        ),
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("New interface", "Новый интерфейс") },
+            {
+              type: "p",
+              text: t(
+                "I loaded the HeroUI design system and my Figma screens into Claude, and the whole prototype moved to the new UI. Humanizer puts the source and the result side by side; the detector marks sentences that look like AI and offers to rewrite them.",
+                "Загрузил в Claude дизайн-систему HeroUI и экраны из Figma — так весь прототип переехал на новый интерфейс. Humanizer показывает исходник и результат рядом, детектор отмечает похожие на ИИ предложения и предлагает их переписать.",
+              ),
+            },
+            shot("after-humanizer", t("After — Humanizer", "Стало — Humanizer")),
+            shot("after-detector", t("After — AI Detector", "Стало — детектор")),
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Details", "Детали") },
+            {
+              type: "ps",
+              problem: t(
+                "The backend can’t stream text: during processing the user sees only a spinner.",
+                "Бэкенд не отдаёт текст потоком: во время обработки пользователь видит только крутящийся кружок.",
+              ),
+              solution: t(
+                "A highlight runs over the text, and a bar with a percentage fills at the top right.",
+                "По тексту бежит подсветка, а справа сверху заполняется полоса с процентом.",
+              ),
+            },
+            shot("after-wait", t("Waiting in Humanizer", "Ожидание в Humanizer")),
+            {
+              type: "cards",
+              cols: 3,
+              items: [
+                {
+                  text: t(
+                    "The tool opens right on the dashboard, with no welcome block.",
+                    "Инструмент открывается сразу на дашборде, без приветственного блока.",
+                  ),
+                },
+                {
+                  text: t(
+                    "Headings and lists survive pasting from Word and Google Docs.",
+                    "Заголовки и списки сохраняются при вставке из Word и Google Docs.",
+                  ),
+                },
+                {
+                  text: t(
+                    "One upload pattern instead of native “Choose File” buttons.",
+                    "Один способ загрузки вместо нативных кнопок «Choose File».",
+                  ),
+                },
+              ],
+            },
+            shot("after-dashboard", t("After — dashboard", "Стало — дашборд")),
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
+            { type: "subtitle", text: t("Landing page", "Лендинг") },
+            {
+              type: "ps",
+              problem: t(
+                "Getting to know the product started with pricing in credits.",
+                "Знакомство с продуктом начиналось с тарифов в кредитах.",
+              ),
+              solution: t(
+                "A free tool in the first screen: three tries without sign-up, so the result comes before the request to pay.",
+                "Бесплатный инструмент в первом экране: три попытки без регистрации, результат виден до просьбы заплатить.",
+              ),
+            },
+            shot("before-pricing", t("Before — pricing", "Было — тарифы")),
+            shot("after-landing", t("After — landing page", "Стало — лендинг")),
+          ],
+        },
       ],
     },
     {
-      title: t("07 — Result", "07 — Итог"),
+      title: t("04 — Result", "04 — Результат"),
       blocks: [
         {
           type: "p",
+          medium: true,
           text: t(
-            "The product no longer looks like an internal admin panel: the user’s path got short, the tools are connected, and waiting and limits no longer scare people away.",
-            "Продукт перестал выглядеть как внутренняя админка: путь пользователя стал коротким, инструменты связаны между собой, а ожидание и лимиты больше не отпугивают.",
+            "The product no longer looks like an internal admin panel: the path is short, the tools are connected, and waiting and limits no longer scare people away.",
+            "Продукт перестал выглядеть как внутренняя админка: путь стал коротким, инструменты связаны, а ожидание и лимиты больше не отпугивают.",
           ),
         },
         { type: "subtitle", text: t("What I took away", "Что я вынес") },
         {
-          type: "list",
+          type: "cards",
+          cols: 3,
           items: [
-            t(
-              "Starting with UX on the old interface is faster than drawing a new one right away: the logic is tested in a live prototype.",
-              "Начинать с UX на старом интерфейсе быстрее, чем сразу рисовать новый: логика проверяется в живом прототипе.",
-            ),
-            t(
-              "A couple of Figma screens is enough to set the style; the design system and Claude carry the rest into code.",
-              "Пары экранов в Figma достаточно, чтобы задать стиль; остальное дизайн-система и Claude доводят до кода.",
-            ),
-            t(
-              "Backend limits are design material too: the waiting highlight came from the fact that text can’t be streamed.",
-              "Ограничения бэкенда — тоже материал для дизайна: подсветка при ожидании родилась из того, что текст нельзя отдавать потоком.",
-            ),
+            {
+              num: "1",
+              text: t(
+                "UX on the old interface first is faster: the logic is tested in a live prototype.",
+                "Сначала UX на старом интерфейсе — так быстрее: логика проверяется в живом прототипе.",
+              ),
+            },
+            {
+              num: "2",
+              text: t(
+                "A couple of Figma screens set the style; the design system and Claude carry the rest into code.",
+                "Пары экранов в Figma хватает, чтобы задать стиль: остальное доводят дизайн-система и Claude.",
+              ),
+            },
+            {
+              num: "3",
+              text: t(
+                "Backend limits are design material too: that is where the waiting highlight came from.",
+                "Ограничения бэкенда — тоже материал для дизайна: так появилась подсветка ожидания.",
+              ),
+            },
           ],
         },
         {

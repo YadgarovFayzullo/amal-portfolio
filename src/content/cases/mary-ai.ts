@@ -13,8 +13,8 @@ export const maryAi: Case = {
     "Mary AI — restaurant management platform design",
   ),
   intro: t(
-    "The main requirement for the project was to create a strong, memorable UI — the restaurant software market is visually outdated, and this was an opportunity to stand out not only with functionality, but also with interface quality.",
-    "Главное требование к проекту было сделать сильный, запоминающийся UI — рынок ресторанного софта визуально устарел, и это была возможность выделиться не только функциональностью, но и качеством интерфейса.",
+    "The main requirement was a strong, memorable UI: restaurant software looks dated, and the interface was a way to stand out.",
+    "Главное требование — сильный, запоминающийся UI: рынок ресторанного софта визуально устарел, и интерфейс стал способом выделиться.",
   ),
   role: t("Product Designer", "Product Designer"),
   team: [t("1 Designer", "1 Designer"), t("3 Developers", "3 Developers"), t("Manager", "Manager")],
@@ -25,90 +25,111 @@ export const maryAi: Case = {
         {
           type: "p",
           text: t(
-            "Mary AI is a SaaS platform for restaurant management, targeting the Uzbekistan and Central Asia market. The market is crowded: iiko, Clopos, Jowi, NEON ALISA — mature products with established patterns. Mary AI's key differentiator is the built-in AI assistant Mari AI, which should be part of every module.",
-            "Mary AI — SaaS-платформа для управления ресторанами, ориентированная на рынок Узбекистана и Центральной Азии. Рынок занят: iiko, Clopos, Jowi, NEON ALISA — зрелые продукты с устоявшимися паттернами. Ключевое отличие Mary AI — встроенный AI-ассистент Mari AI, который должен быть частью того модулей",
+            "Mary AI is a restaurant management SaaS for Uzbekistan and Central Asia. Its key differentiator is a built-in AI assistant.",
+            "Mary AI — SaaS-платформа для управления ресторанами в Узбекистане и Центральной Азии. Ключевое отличие — встроенный AI-ассистент.",
           ),
         },
         {
-          type: "screens",
+          type: "facts",
           items: [
-            { src: img("b54b0.webp"), caption: t("Registration", "Регистрация") },
-            { src: img("01dec.webp"), caption: t("Dashboard", "Дашборд") },
-            { src: img("b8fb2.webp"), caption: t("Artificial Intelligence", "Искуственный Интеллект") },
+            { value: t("11", "11"), label: t("modules", "модулей") },
+            { value: t("1", "1"), label: t("designer", "дизайнер") },
+            { value: t("3", "3"), label: t("developers", "разработчика") },
+            {
+              value: t("4", "4"),
+              label: t(
+                "mature competitors: iiko, Clopos, Jowi, NEON ALISA",
+                "зрелых конкурента: iiko, Clopos, Jowi, NEON ALISA",
+              ),
+            },
           ],
         },
         {
-          type: "p",
-          text: t(
-            "The product architecture needed to be designed from scratch for 11 modules: Dashboard, POS, Warehouse, Menu, CRM, Reports, Employees, Book a Table, QR Menu, Settings, Billing.",
-            "Нужно было спроектировать архитектуру продукта с нуля для 11 модулей: Dashboard, Касса, Склад, Меню, CRM, Отчёты, Сотрудники, Book a Table, QR-меню, Настройки, Биллинг.",
-          ),
+          type: "gallery",
+          lead: true,
+          bleed: true,
+          items: [
+            { src: img("01dec.webp"), caption: t("Dashboard", "Дашборд") },
+            { src: img("b54b0.webp"), caption: t("Sign in", "Вход") },
+            { src: img("b8fb2.webp"), caption: t("AI assistant", "AI-ассистент") },
+          ],
         },
       ],
     },
     {
-      title: t("02 — Objective", "02 — Задача"),
+      title: t("02 — Problem", "02 — Проблема"),
       blocks: [
         {
           type: "p",
+          medium: true,
           text: t(
-            "Full-cycle UX/UI: information architecture, module structure, product decisions, interactive prototypes — in collaboration with the product manager, with whom key decision points were aligned.",
-            "Полный цикл UX/UI: информационная архитектура, структура модулей, продуктовые решения, интерактивные прототипы — в связке с продакт-менеджером, с которым согласовывались ключевые развилки",
+            "The market is taken by mature products, and the architecture for 11 modules had to be designed from scratch.",
+            "Рынок занят зрелыми продуктами, а архитектуру 11 модулей нужно было спроектировать с нуля.",
           ),
         },
-      ],
-    },
-    {
-      title: t("03 — Input Data", "03 — Вводные данные"),
-      blocks: [
         {
           type: "cards",
-          cols: 1,
+          cols: 3,
           items: [
             {
               icon: img("143ca.svg"),
               text: t(
-                "The market is fragmented by payment methods: cash, bank transfer, Click, Payme, Uzum — this is reflected in the POS structure.",
-                "Рынок фрагментирован по способам оплаты: нал, безнал, Click, Payme, Uzum — это отражается до структуры Кассы",
+                "Payments are fragmented: cash, cashless, Click, Payme, Uzum — this shapes the POS.",
+                "Оплата раздроблена: нал, безнал, Click, Payme, Uzum — это влияет на структуру Кассы.",
               ),
             },
             {
               icon: img("b74d9.svg"),
               text: t(
-                "Delivery in the region mainly goes through aggregators (Yandex, Uzum Tezkor), not proprietary courier services — this changes the logic of Table Booking and QR Menu.",
-                "Доставка в регионе идёт в основном через агрегаторы (Yandex, Uzum Tezkor), а не собственные курьерские службы — это меняет логику Бронирование стола и QR-меню",
+                "Delivery runs through aggregators (Yandex, Uzum Tezkor) — a different logic for booking and the QR menu.",
+                "Доставка идёт через агрегаторы (Yandex, Uzum Tezkor) — другая логика бронирования и QR-меню.",
               ),
             },
             {
               icon: img("33d90.svg"),
               text: t(
-                "The product had already passed MVP: multi-branch support and basic modules were ready — new solutions needed to be integrated into the existing system, not designed in a vacuum.",
-                "Продукт уже прошёл MVP: мультифилиальность и базовые модули были готовы — новые решения нужно было встраивать в существующую систему, а не проектировать в вакууме",
+                "The product is past MVP: new solutions go into an existing system.",
+                "MVP уже пройден: новые решения встраиваются в существующую систему.",
               ),
             },
+          ],
+        },
+        {
+          type: "callout",
+          lines: [
+            t(
+              "The task: full-cycle UX/UI where the AI assistant is part of every module.",
+              "Задача: полный цикл UX/UI, где AI-ассистент — часть каждого модуля.",
+            ),
           ],
         },
       ],
     },
     {
-      title: t("04 — Process and Decisions", "04 — Процесс и решения"),
+      title: t("03 — Solution", "03 — Решение"),
       blocks: [
         {
           type: "group",
           blocks: [
             { type: "subtitle", text: t("POS", "Касса") },
             {
-              type: "p",
-              text: t(
-                "Problem: cash flow, reporting, and shift management were logically mixed across different parts of the interface. Solution: four tabs (Registers · Transactions · Transaction Groups · Register Report). Cash Flow as a separate entity was removed — absorbed by the Register Report. Shifts are tied to a specific register, not a branch. The report separates cash flow and 'calculated profit' (accrual vs cash) — these are different things and must not be confused.",
-                "Проблема: денежный поток, отчётность и учёт смен были логически смешаны в разных местах интерфейса. Решение: четыре вкладки (Кассы · Транзакции · Группы транзакций · Отчёт по кассе), Cash Flow как отдельная сущность убран — поглощён Отчётом по кассе. Смены привязаны к конкретной кассе, а не к филиалу. В отчёте разделены кассовый поток и «расчётная прибыль» (accrual vs cash) — это разные вещи, и путать их нельзя.",
+              type: "ps",
+              problem: t(
+                "Cash flow, reporting and shifts were mixed across different parts of the interface.",
+                "Денежный поток, отчётность и смены были смешаны в разных местах интерфейса.",
+              ),
+              solution: t(
+                "Four tabs in one module. Shifts belong to a register, not a branch; the report keeps cash flow apart from calculated profit.",
+                "Четыре вкладки в одном модуле. Смены привязаны к кассе, а не к филиалу; в отчёте кассовый поток отделён от расчётной прибыли.",
               ),
             },
             {
-              type: "screens",
+              type: "gallery",
+              lead: true,
+              bleed: true,
               items: [
-                { src: img("67662.webp"), caption: t("POS", "Касса") },
                 { src: img("2c397.webp"), caption: t("Register Report", "Отчёт по кассе") },
+                { src: img("67662.webp"), caption: t("Registers", "Кассы") },
                 { src: img("c0dc6.webp"), caption: t("Add Transaction", "Добавление транзакции") },
               ],
             },
@@ -119,18 +140,24 @@ export const maryAi: Case = {
           blocks: [
             { type: "subtitle", text: t("Warehouse", "Склад") },
             {
-              type: "p",
-              text: t(
-                "Problem: inventory could be duplicated between Warehouse and Menu, creating a risk of data desync. Solution: Warehouse → Inventory is the single source of truth; Menu → Ingredients simply reflects the same data. Invoice payment is an inline action within the card, creating a transaction in the POS in the background, without navigating to another module.",
-                "Проблема: остатки могли дублироваться между Складом и Меню, что создаёт риск рассинхрона данных. Решение: Склад → Остатки — единственный источник правды; Меню → Ингредиенты просто отражает те же данные. Оплата накладной — inline-действие внутри карточки, создающее транзакцию в Кассе в фоне, без перехода в другой модуль.",
+              type: "ps",
+              problem: t(
+                "Inventory could be duplicated between Warehouse and Menu — a risk of data going out of sync.",
+                "Остатки могли дублироваться между Складом и Меню — риск рассинхрона данных.",
+              ),
+              solution: t(
+                "Warehouse → Inventory is the single source of truth. An invoice is paid right in its card: the POS transaction is created in the background.",
+                "Склад → Остатки — единственный источник правды. Накладная оплачивается прямо в карточке: транзакция в Кассе создаётся в фоне.",
               ),
             },
             {
-              type: "screens",
+              type: "gallery",
+              lead: true,
+              bleed: true,
               items: [
-                { src: img("33558.webp"), caption: t("Warehouse Inventory", "Склад Остатки") },
-                { src: img("4d4b5.webp"), caption: t("Warehouse", "Склад") },
-                { src: img("de062.webp"), caption: t("Add Write-off", "Добавление списание") },
+                { src: img("33558.webp"), caption: t("Inventory", "Остатки") },
+                { src: img("4d4b5.webp"), caption: t("Warehouses", "Склады") },
+                { src: img("de062.webp"), caption: t("Add Write-off", "Добавление списания") },
               ],
             },
           ],
@@ -140,17 +167,23 @@ export const maryAi: Case = {
           blocks: [
             { type: "subtitle", text: t("Menu", "Меню") },
             {
-              type: "p",
-              text: t(
-                "Problem: cost calculation usually lives separately from the dish card, which complicates pricing. Solution: in the dish creation drawer — a 'Calculation' tab with a unified table of ingredients and semi-finished products, and live calculation of cost, price, margin, and markup as you type.",
-                "Проблема: калькуляция себестоимости обычно живёт отдельно от карточки блюда, что усложняет ценообразование. Решение: в drawer добавления блюда — вкладка «Калькуляция» с единой таблицей ингредиентов и полуфабрикатов и live-расчётом себестоимости, цены, маржи и наценки прямо по ходу ввода.",
+              type: "ps",
+              problem: t(
+                "Cost calculation usually lives apart from the dish card, which complicates pricing.",
+                "Калькуляция себестоимости обычно живёт отдельно от карточки блюда — это усложняет ценообразование.",
+              ),
+              solution: t(
+                "A “Calculation” tab in the dish drawer: cost, price, margin and markup are calculated as you type.",
+                "Вкладка «Калькуляция» в drawer блюда: себестоимость, цена, маржа и наценка считаются по ходу ввода.",
               ),
             },
             {
-              type: "screens",
+              type: "gallery",
+              lead: true,
+              bleed: true,
               items: [
-                { src: img("b2ed9.webp"), caption: t("Menu", "Меню") },
-                { src: img("4b9d7.webp"), caption: t("Menu Categories", "Категории меню") },
+                { src: img("b2ed9.webp"), caption: t("Dishes", "Блюда") },
+                { src: img("4b9d7.webp"), caption: t("Categories", "Категории") },
                 { src: img("3099e.webp"), caption: t("Ingredients", "Ингредиенты") },
               ],
             },
@@ -161,14 +194,20 @@ export const maryAi: Case = {
           blocks: [
             { type: "subtitle", text: t("CRM", "CRM") },
             {
-              type: "p",
-              text: t(
-                "Problem: it was necessary to decide whether to create customer profiles manually or embed them into existing flows. Solution: customers are created automatically from reservations, POS, and pre-orders with deduplication by phone number. Segments are loyalty levels (New/Infrequent/Regular/VIP) without a separate loyalty program section — to avoid creating unnecessary entities.",
-                "Проблема: нужно было решить, создавать ли клиентские профили вручную или встраивать в существующие потоки. Решение: клиенты создаются автоматически из бронирований, POS и предзаказов с дедупликацией по номеру телефона. Сегменты — это уровни лояльности (New/Infrequent/Regular/VIP) без отдельного раздела программы уровней — чтобы не плодить лишние сущности.",
+              type: "ps",
+              problem: t(
+                "Create customer profiles by hand or embed them into existing flows?",
+                "Создавать профили клиентов вручную или встроить их в существующие потоки?",
+              ),
+              solution: t(
+                "Customers are created automatically from reservations, POS and pre-orders, deduplicated by phone number. Segments are loyalty levels, with no separate section.",
+                "Клиенты создаются автоматически из бронирований, POS и предзаказов, дубли убираются по номеру телефона. Сегменты — уровни лояльности, без отдельного раздела.",
               ),
             },
             {
-              type: "screens",
+              type: "gallery",
+              lead: true,
+              bleed: true,
               items: [
                 { src: img("264b8.webp"), caption: t("Customers", "Клиенты") },
                 { src: img("3d6c9.webp"), caption: t("Loyalty", "Лояльность") },
@@ -180,20 +219,26 @@ export const maryAi: Case = {
         {
           type: "group",
           blocks: [
-            { type: "subtitle", text: t("Table Booking", "Бронирование стола") },
+            { type: "subtitle", text: t("Table booking", "Бронирование") },
             {
-              type: "p",
-              text: t(
-                "Problem: reservations and takeout pre-orders are fundamentally different processes, but they are often forced into a single table. Solution: tab-based separation Reservations / Pre-orders. Reservations — list + floor plan; Pre-orders — full-width table with a status model New → Preparing → Ready → Picked up.",
-                "Проблема: бронирования и предзаказы на самовывоз — разные по природе процессы, но их часто силой сводят в одну таблицу. Решение: tab-based разделение Reservations / Pre-orders. Reservations — список + схема зала; Pre-orders — full-width таблица со статусной моделью New → Preparing → Ready → Picked up.",
+              type: "ps",
+              problem: t(
+                "Reservations and takeout pre-orders are different processes, yet they are often forced into one table.",
+                "Бронь и предзаказ на самовывоз — разные процессы, но их часто сводят в одну таблицу.",
+              ),
+              solution: t(
+                "Two tabs. Reservations: a list plus a floor plan. Pre-orders: a table with statuses New → Preparing → Ready → Picked up.",
+                "Две вкладки. Reservations — список и схема зала. Pre-orders — таблица со статусами New → Preparing → Ready → Picked up.",
               ),
             },
             {
-              type: "screens",
+              type: "gallery",
+              lead: true,
+              bleed: true,
               items: [
-                { src: img("c1807.webp"), caption: t("Customers", "Клиенты") },
-                { src: img("f34cf.webp"), caption: t("Loyalty", "Лояльность") },
-                { src: img("ffeff.webp"), caption: t("Customer History", "История клиента") },
+                { src: img("c1807.webp"), caption: t("Reservations and floor plan", "Брони и схема зала") },
+                { src: img("f34cf.webp"), caption: t("New reservation", "Новая бронь") },
+                { src: img("ffeff.webp"), caption: t("Walk-in", "Гость без брони") },
               ],
             },
           ],
@@ -201,34 +246,24 @@ export const maryAi: Case = {
         {
           type: "group",
           blocks: [
-            {
-              type: "subtitle",
-              text: t(
-                "Reports, Employees, QR Menu, Settings, Billing",
-                "Отчёты, Сотрудники, QR-меню, Настройки, Биллинг",
-              ),
-            },
+            { type: "subtitle", text: t("Other modules", "Остальные модули") },
             {
               type: "p",
               text: t(
-                "In brief: a unified period pattern (chips Today/Week/Month/Year/Custom) — across the entire platform; QR Menu syncs zones and tables from reservations instead of duplicating; Billing — a separate access zone only for the owner.",
-                "Коротко: единый паттерн периодов (чипы Сегодня/Неделя/Месяц/Год/Произвольный) — по всей платформе; QR-меню синхронизирует зоны и столы из бронирований вместо дублирования; Биллинг — отдельная зона доступа только для владельца.",
+                "One set of period chips across the platform. The QR menu syncs zones and tables from reservations, and Billing is open to the owner only.",
+                "Единые чипы периода по всей платформе. QR-меню берёт зоны и столы из бронирований, а Биллинг доступен только владельцу.",
               ),
             },
             {
-              type: "screens",
+              type: "gallery",
+              bleed: true,
               items: [
-                { src: img("e943a.webp"), caption: t("QR Menu", "QR меню") },
-                { src: img("3bfab.webp"), caption: t("Employees", "Сотрудники") },
                 { src: img("69b15.webp"), caption: t("Reports", "Отчёты") },
-              ],
-            },
-            {
-              type: "screens",
-              items: [
-                { src: img("f4265.webp"), caption: t("Plans", "Тарифы") },
+                { src: img("3bfab.webp"), caption: t("Employees", "Сотрудники") },
+                { src: img("e943a.webp"), caption: t("QR Menu", "QR-меню") },
                 { src: img("8ab1f.webp"), caption: t("Settings", "Настройки") },
                 { src: img("de287.webp"), caption: t("Branches", "Филиалы") },
+                { src: img("f4265.webp"), caption: t("Plans", "Тарифы") },
               ],
             },
           ],
@@ -236,22 +271,33 @@ export const maryAi: Case = {
       ],
     },
     {
-      title: t("05 — Result", "05 — Результат"),
+      title: t("04 — Result", "04 — Результат"),
       blocks: [
         {
           type: "logoLine",
           logo: img("a2070.webp"),
           text: t(
-            "The platform is currently operating in Friends restaurants.",
-            "Сейчас платформа работает в ресторанах Friends",
+            "The platform now runs in Friends restaurants.",
+            "Сейчас платформа работает в ресторанах Friends.",
           ),
         },
         {
-          type: "p",
-          text: t(
-            "11 modules designed with unified logic and shared patterns; key architectural decisions for POS, Warehouse, Menu, CRM, and Table Booking were made and validated with the product manager.",
-            "11 модулей спроектированы с единой логикой и общими паттернами; ключевые архитектурные решения по Кассе, Складу, Меню, CRM и Бронированием приняты и провалидированы с продактом.",
-          ),
+          type: "cards",
+          cols: 2,
+          items: [
+            {
+              text: t(
+                "11 modules designed with unified logic and shared patterns.",
+                "11 модулей спроектированы с единой логикой и общими паттернами.",
+              ),
+            },
+            {
+              text: t(
+                "Key decisions for POS, Warehouse, Menu, CRM and Table Booking were validated with the product manager.",
+                "Ключевые решения по Кассе, Складу, Меню, CRM и Бронированию провалидированы с продактом.",
+              ),
+            },
+          ],
         },
       ],
     },
