@@ -11,6 +11,8 @@ function Logo({ logo }: { logo: CareerLogo }) {
           <Icon name="suitcase" size={16} />
         </span>
       );
+    case "uzum":
+      return <img src="/img/home/uzum-bank.svg" alt="" className="size-8 shrink-0 rounded-lg" />;
     case "hammersmith":
       return (
         <span className={`${box} bg-white`}>

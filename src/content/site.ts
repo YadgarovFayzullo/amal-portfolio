@@ -57,6 +57,7 @@ export const site = {
 
 export type CareerLogo =
   | { kind: "suitcase" }
+  | { kind: "uzum" }
   | { kind: "hammersmith" }
   | { kind: "ipoteka" }
   | { kind: "mary" }
@@ -79,6 +80,13 @@ export const career: CareerItem[] = [
     logo: { kind: "suitcase" },
     name: t("Next project", "Следующий проект"),
     role: t("Open to new opportunities", "Открыт к новым возможностям"),
+    period: t("Present", "Present"),
+    uppercase: true,
+  },
+  {
+    logo: { kind: "uzum" },
+    name: t("Uzum Bank", "Uzum Bank"),
+    role: t("Brand Marketing", "Brand Marketing"),
     period: t("Present", "Present"),
     uppercase: true,
   },
