@@ -12,13 +12,13 @@ export const site = {
   name: t("Akbarov Amal", "Акбаров Амаль"),
   title: t("Akbarov Amal — Product Designer", "Акбаров Амаль — продуктовый дизайнер"),
   description: t(
-    "Product designer designing high-load web & mobile services for the real world",
-    "Продуктовый дизайнер: дизайн нагруженных web & mobile сервисов для реального мира",
+    "Product designer designing high-load web & mobile services for the real world and turning them into working prototypes",
+    "Продуктовый дизайнер: дизайн нагруженных web & mobile сервисов для реального мира и рабочие прототипы",
   ),
   hero: {
     lead: t(
-      "Hello, I’m Amal, product designer, designing high-load web & mobile services for the real world",
-      "Привет, я Амаль, продуктовый дизайнер, делаю дизайн нагруженных web & mobile сервисов для реального мира",
+      "I’m Amal. I design high-load web & mobile services for the real world and turn them into working prototypes",
+      "Я Амаль, делаю дизайн нагруженных web & mobile сервисов для реального мира и собираю их в рабочие прототипы",
     ),
     focus: t("Startups, B2B/B2C, ERP, CRM, FinTech", "Startups, B2B/B2C, ERP, CRM, FinTech"),
   },
