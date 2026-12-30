@@ -41,14 +41,18 @@ function Logo({ logo }: { logo: CareerLogo }) {
       );
     case "remoutly":
       return <img src="/img/remoutly/rem-small.svg" alt="" className="size-8 shrink-0 rounded-lg" />;
-    case "education":
+    case "dairy":
       return (
-        <span className={`${box} bg-tint text-fg dark:text-white`}>
-          <Icon name="grad-hat" size={16} />
+        <span className={`${box} bg-white`}>
+          <img src="/img/home/dairy-kitchen.webp" alt="" className="w-[30px]" />
         </span>
       );
-    default:
-      return <span className={`${box} bg-tint`} />;
+    case "bucheon":
+      return (
+        <span className={`${box} bg-white`}>
+          <img src="/img/home/bucheon.webp" alt="" className="h-7" />
+        </span>
+      );
   }
 }
 

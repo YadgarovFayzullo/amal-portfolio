@@ -50,7 +50,7 @@ export function ScrollReveal() {
         const visible = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target as HTMLElement);
         if (visible.length) show(visible);
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+      { rootMargin: "0px 0px -4% 0px", threshold: 0 },
     );
 
     // Блоки, которые проскочили мимо экрана (быстрый скролл, переход по якорю), показываем сразу.

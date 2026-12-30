@@ -19,13 +19,16 @@ const flex: Record<CardLayout, string> = {
   wide: "md:min-w-0 md:flex-[672_1_0%]",
 };
 
-/** Обложка-карточка: серая в покое, фирменный баннер из макета проявляется при наведении. */
+/**
+ * Обложка-карточка: серая в покое, фирменный баннер из макета проявляется при наведении.
+ * Ролик, если он есть, играет в обоих слоях: они стартуют вместе и совпадают по месту.
+ */
 function CardArt({ item, width, className = "" }: { item: Case; width?: number; className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <ProjectArt slug={item.slug} variant="card" tags={[]} tagLine={item.tags} width={width} />
+      <ProjectArt slug={item.slug} variant="card" tags={[]} tagLine={item.tags} width={width} live />
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-        <ProjectArt slug={item.slug} variant="hover" tags={[]} tagLine={item.tags} width={width} />
+        <ProjectArt slug={item.slug} variant="hover" tags={[]} tagLine={item.tags} width={width} live />
       </div>
     </div>
   );
@@ -57,7 +60,7 @@ export function ProjectCard({
             ) : (
               // Во всю ширину — фирменная обложка кейса.
               <div className="hidden md:block">
-                <ProjectArt slug={item.slug} variant="hero" tags={[]} tagLine={item.tags} />
+                <ProjectArt slug={item.slug} variant="hero" tags={[]} tagLine={item.tags} live />
               </div>
             )}
           </>

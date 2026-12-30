@@ -7,6 +7,7 @@ import { Cursor } from "@/components/cursor";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { themeScript } from "@/components/theme";
 import { site } from "@/content/site";
 import { hasLocale, locales } from "@/lib/i18n";
@@ -50,6 +51,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html
       lang={lang}
+      // Новая страница открывается сразу сверху, а не проезжает туда через всю высоту.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geist.variable} ${display.variable} ${poppins.variable} ${GeistPixelSquare.variable} h-full`}
     >
@@ -64,6 +67,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header locale={lang} />
         <main className="flex-1">{children}</main>
         <Footer locale={lang} />
+        <SmoothScroll />
         <ScrollReveal />
         <Cursor />
       </body>

@@ -103,6 +103,19 @@ export const finarum: Case = {
         {
           type: "group",
           blocks: [
+            { type: "subtitle", text: t("Prototype", "Прототип") },
+            {
+              type: "video",
+              src: "/video/finarum-prototype.mp4",
+              poster: "/img/finarum/prototype-poster.webp",
+              ratio: "5 / 4",
+              backdrop: "#e8f3ff",
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
             { type: "subtitle", text: t("Patient card", "Карточка пациента") },
             {
               type: "ps",

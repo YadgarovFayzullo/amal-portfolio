@@ -1,4 +1,6 @@
 import { Art, Piece, Tags, u } from "./art";
+import { LoopVideo } from "./loop-video";
+import { PhoneFilm, type Pan } from "./phone-film";
 import type { CaseSlug } from "@/content/types";
 
 /**
@@ -49,7 +51,14 @@ function Label({
 
 /** card — карточка на главной, hover — её состояние при наведении, hero — обложка кейса. */
 type Variant = "card" | "hover" | "hero";
-type ArtProps = { variant: Variant; tags: string[]; tagLine?: string[]; width?: number };
+type ArtProps = {
+  variant: Variant;
+  tags: string[];
+  tagLine?: string[];
+  width?: number;
+  /** На экране устройства играет ролик, если он есть у проекта. */
+  live?: boolean;
+};
 
 /** Цвет строки тегов: themed — по теме сайта (серая карточка), dark и light — для фирменного фона. */
 type Tone = "themed" | "dark" | "light";
@@ -101,12 +110,18 @@ function geo(variant: Variant, width = CARD_W) {
   return { w: width, h: 400, pad: 16, dx: (width - CARD_W) / 2 };
 }
 
-function MaryArt({ variant, tags, tagLine, width }: ArtProps) {
+function MaryArt({ variant, tags, tagLine, width, live }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
   const brand = hero || hover;
+  const mac = {
+    x: card ? (g.w - 411) / 2 : g.w - 659,
+    y: card ? (g.h - 273) / 2 : 37,
+    w: card ? 411 : 659,
+    h: card ? 273 : 427,
+  };
   return (
     <Art width={g.w} height={g.h} className={brand ? "" : "bg-surface"}>
       {brand && (
@@ -125,14 +140,8 @@ function MaryArt({ variant, tags, tagLine, width }: ArtProps) {
         h={card ? 512 : 686}
         style={OVERLAY}
       />
-      <Piece
-        src="/img/home/mary-screen.webp"
-        contain
-        x={card ? (g.w - 411) / 2 : g.w - 659}
-        y={card ? (g.h - 273) / 2 : 37}
-        w={card ? 411 : 659}
-        h={card ? 273 : 427}
-      />
+      <Piece src="/img/home/mary-screen.webp" contain {...mac} />
+      {live && <MacbookVideo src="/video/mary-ai.mp4" poster="/img/mary-ai/film-poster.webp" full {...mac} />}
       <div className="absolute left-0 top-0 flex items-center" style={{ padding: u(g.pad), gap: u(card ? 8 : 12) }}>
         <img
           src={hero ? "/img/mary-ai/fe5bf.svg" : hover ? "/img/mary-ai/logo-white.svg" : "/img/home/mary-mark.svg"}
@@ -152,34 +161,45 @@ function MaryArt({ variant, tags, tagLine, width }: ArtProps) {
   );
 }
 
-function FinarumArt({ variant, tags, tagLine, width }: ArtProps) {
+/**
+ * Крупный телефон у правого края, как на обложке Uzum Bank. Он выше обложки,
+ * поэтому по ходу ролика сдвигается на shift. center — ось телефона, по ней же стоит знак на фоне.
+ */
+function rightPhone(g: { w: number; h: number }, card: boolean) {
+  const w = card ? 240 : 290;
+  const y = card ? 28 : 32;
+  const center = g.w - (card ? 168 : 228);
+  return { center, phone: { x: center - w / 2, y, w, shift: (w * 1308) / 640 + y * 2 - g.h } };
+}
+
+/** Ролик Finarum: вниз к «Создать лечение» и счёту, вверх к способам оплаты, вниз к «Подтвердить», вверх к началу. */
+const FINARUM_PAN: Pan = [[0, 0], [1.1, 0], [2, 1], [7.5, 1], [8.4, 0], [10.6, 0], [11.4, 1], [13.4, 1], [14.3, 0], [16, 0]];
+
+function FinarumArt({ variant, tags, tagLine, width, live }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
-  const shots = ["/img/finarum/16177.webp", "/img/finarum/6cf21.webp", "/img/finarum/e6c0d.webp"];
+  const { center, phone } = rightPhone(g, card);
   return (
-    <Art width={g.w} height={g.h} className={hover ? "bg-[#e8f3ff]" : card ? "bg-surface" : ""}>
+    <Art width={g.w} height={g.h} className={hover ? "bg-[#e8f3ff]" : card ? "bg-surface" : "bg-bg"}>
       {hero && (
         <>
           <div className="absolute inset-0" style={{ background: "rgba(27,132,255,0.1)" }} />
-          <Piece src="/img/finarum/05a21.svg" x={296} y={-114} w={752} h={752} style={OVERLAY} />
+          <Piece src="/img/finarum/05a21.svg" x={center - 376} y={-114} w={752} h={752} style={OVERLAY} />
         </>
       )}
       {hover && (
-        <Piece src="/img/finarum/watermark.svg" x={102 + g.dx} y={-22} w={430} h={430} style={OVERLAY} />
+        <Piece src="/img/finarum/watermark.svg" x={center - 215} y={-22} w={430} h={430} style={OVERLAY} />
       )}
-      {shots.map((src, i) => (
-        <Piece
-          key={src}
-          src={src}
-          x={card ? 88 + i * 120.351 + 30.17 + g.dx : 567 + i * 183.478 + 46}
-          y={card ? 86.5 : 50.2}
-          w={card ? 112.48 : 171.479}
-          h={card ? 235.896 : 359.63}
-          radius={card ? 11.522 : 17.565}
-        />
-      ))}
+      <PhoneFilm
+        frame="/img/finarum/16177.webp"
+        src="/video/finarum-cover.mp4"
+        poster="/img/finarum/film-poster.webp"
+        live={live}
+        {...phone}
+        pan={FINARUM_PAN}
+      />
       <div
         className="absolute left-0 top-0 flex items-center"
         style={{ padding: u(g.pad + (card ? 4.5 : 6)), gap: u(card ? 9 : 12) }}
@@ -347,32 +367,30 @@ function HammersmithArt({ variant, tags, tagLine, width }: ArtProps) {
   );
 }
 
-function QrtifactArt({ variant, tags, tagLine, width }: ArtProps) {
+/** Ролик QRtifact: вниз к «Scan», к рамке сканера, вниз к плееру, вверх «назад», вниз к «Saved», вверх к списку, вниз к «Home». */
+const QRTIFACT_PAN: Pan = [
+  [0, 0], [0.3, 0], [1, 1], [1.4, 1], [2.2, 0.45], [3.9, 0.45], [5, 1], [8.2, 1], [9, 0],
+  [9.7, 0], [10.5, 1], [10.9, 1], [11.8, 0], [13.4, 0], [14.2, 1], [14.8, 1], [15.7, 0], [16, 0],
+];
+
+function QrtifactArt({ variant, tags, tagLine, width, live }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
-  const shots = [
-    "/img/qrtifact/79fe9.webp",
-    "/img/qrtifact/a3f2b.webp",
-    "/img/qrtifact/a4657.webp",
-    "/img/qrtifact/75f4e.webp",
-  ];
+  const { center, phone } = rightPhone(g, card);
   return (
     <Art width={g.w} height={g.h} className={hover || hero ? "bg-[#f9e1e1]" : "bg-surface"}>
-      {hero && <Piece src="/img/qrtifact/11f21.svg" x={167} y={-3} w={463} h={463} />}
-      {hover && <Piece src="/img/qrtifact/watermark.svg" x={132 + g.dx} y={-3} w={438} h={438} />}
-      {(card ? shots.slice(0, 2) : shots).map((src, i) => (
-        <Piece
-          key={src}
-          src={src}
-          x={card ? 199.5 + i * 145.12 + g.dx : 315.1 + i * 219.153}
-          y={card ? 55 : (460 - 425.571) / 2}
-          w={card ? 138.077 : 202.921}
-          h={card ? 289.577 : 425.571}
-          radius={card ? 14.144 : 20.786}
-        />
-      ))}
+      {hero && <Piece src="/img/qrtifact/11f21.svg" x={center - 231} y={-3} w={463} h={463} />}
+      {hover && <Piece src="/img/qrtifact/watermark.svg" x={center - 219} y={-3} w={438} h={438} />}
+      <PhoneFilm
+        frame="/img/qrtifact/79fe9.webp"
+        src="/video/qrtifact-cover.mp4"
+        poster="/img/qrtifact/film-poster.webp"
+        live={live}
+        {...phone}
+        pan={QRTIFACT_PAN}
+      />
       <Piece
         src="/img/qrtifact/logo.svg"
         contain
@@ -456,20 +474,17 @@ function RemoutlyArt({ variant, tags, tagLine, width }: ArtProps) {
   return (
     <Art width={g.w} height={g.h} className={hover || hero ? "bg-[#dcf99c]" : "bg-surface"}>
       {hero && (
-        <>
-          <div
-            className="absolute bg-white opacity-20"
-            style={{
-              left: u((1200 - 542.109) / 2),
-              top: u((460 - 542.109) / 2),
-              width: u(542.109),
-              height: u(542.109),
-              borderRadius: u(135.527),
-              ...OVERLAY,
-            }}
-          />
-          <Piece src="/img/remoutly/rem-big.svg" contain x={(1200 - 543) / 2} y={0} w={543} h={460} />
-        </>
+        <div
+          className="absolute bg-white opacity-20"
+          style={{
+            left: u((1200 - 542.109) / 2),
+            top: u((460 - 542.109) / 2),
+            width: u(542.109),
+            height: u(542.109),
+            borderRadius: u(135.527),
+            ...OVERLAY,
+          }}
+        />
       )}
       {shots.map((src, i) => (
         <Piece
@@ -496,12 +511,70 @@ function RemoutlyArt({ variant, tags, tagLine, width }: ArtProps) {
   );
 }
 
-function DocMaxxingArt({ variant, tags, tagLine, width }: ArtProps) {
+/**
+ * Ролик на экране мокапа macbook.webp (1600×1040, экран 187…1412 × 122…918).
+ * Видео 16:10 чуть ниже экрана: сверху остаётся полоса под чёлку, как строка меню в macOS.
+ * Если ролик снят сразу под экран вместе с чёлкой (full), он занимает его целиком.
+ */
+function MacbookVideo({
+  src,
+  poster,
+  full,
+  x,
+  y,
+  w,
+  h,
+}: {
+  src: string;
+  poster: string;
+  full?: boolean;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) {
+  const k = Math.min(w / 1600, h / 1040);
+  const left = x + (w - 1600 * k) / 2;
+  const top = y + (h - 1040 * k) / 2;
+  return (
+    <div
+      className={`absolute overflow-hidden ${full ? "bg-[#f7f7f7]" : "bg-[#18181a]"}`}
+      style={{
+        left: u(left + 186 * k),
+        top: u(top + 121 * k),
+        width: u(1227 * k),
+        height: u(798 * k),
+        borderRadius: `${u(16 * k)} ${u(16 * k)} 0 0`,
+      }}
+    >
+      {!full && (
+        <span
+          aria-hidden
+          className="absolute top-0 bg-black"
+          style={{ left: u(539 * k), width: u(149 * k), height: u(27 * k), borderRadius: `0 0 ${u(9 * k)} ${u(9 * k)}` }}
+        />
+      )}
+      <LoopVideo
+        src={src}
+        poster={poster}
+        className={`absolute inset-x-0 bottom-0 block w-full object-cover ${full ? "h-full" : "aspect-[8/5]"}`}
+      />
+    </div>
+  );
+}
+
+function DocMaxxingArt({ variant, tags, tagLine, width, live }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
   const card = !hero;
   const brand = hero || hover;
+  const mac = {
+    x: card ? (g.w - 411) / 2 : g.w - 659,
+    y: card ? (g.h - 273) / 2 : 37,
+    w: card ? 411 : 659,
+    h: card ? 273 : 427,
+  };
   return (
     <Art width={g.w} height={g.h} className={brand ? "" : "bg-surface"}>
       {/* При наведении и на обложке кейса — светлый градиентный фон из макета; размытые пятна можно растягивать. */}
@@ -509,14 +582,10 @@ function DocMaxxingArt({ variant, tags, tagLine, width }: ArtProps) {
         <Piece src="/img/docmaxxing/hover-bg.webp" x={0} y={0} w={g.w} h={g.h} style={{ objectFit: "fill" }} />
       )}
       {/* Новый дашборд в мокапе MacBook — размеры и позиции как у Mary Ai. */}
-      <Piece
-        src="/img/docmaxxing/macbook.webp"
-        contain
-        x={card ? (g.w - 411) / 2 : g.w - 659}
-        y={card ? (g.h - 273) / 2 : 37}
-        w={card ? 411 : 659}
-        h={card ? 273 : 427}
-      />
+      <Piece src="/img/docmaxxing/macbook.webp" contain {...mac} />
+      {live && (
+        <MacbookVideo src="/video/docmaxxing-detector.mp4" poster="/img/docmaxxing/detector-poster.webp" {...mac} />
+      )}
       <div className="absolute left-0 top-0 flex items-center" style={{ padding: u(g.pad), gap: u(card ? 8 : 12) }}>
         <img
           src="/img/docmaxxing/mark.webp"
@@ -560,6 +629,7 @@ export function ProjectArt({
   tags,
   tagLine,
   width,
+  live,
 }: {
   slug: CaseSlug;
   variant: Variant;
@@ -568,7 +638,8 @@ export function ProjectArt({
   tagLine?: string[];
   /** Ширина холста карточки в пикселях макета, если карточка шире стандартной (504). */
   width?: number;
+  live?: boolean;
 }) {
   const Component = arts[slug];
-  return <Component variant={variant} tags={tags} tagLine={tagLine} width={width} />;
+  return <Component variant={variant} tags={tags} tagLine={tagLine} width={width} live={live} />;
 }

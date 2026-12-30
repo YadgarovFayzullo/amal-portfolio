@@ -31,8 +31,14 @@ export default async function UiWorkPage({ params }: PageProps<"/[lang]/ui/[slug
   const item = getUiWork(slug);
   if (!item) notFound();
 
-  const backdrop = item.backdrop;
-  const fill = backdrop ? { backgroundImage: `url(${backdrop})`, backgroundSize: "100% 100%" } : undefined;
+  const fill = item.backdropColor
+    ? { backgroundColor: item.backdropColor }
+    : item.backdrop
+      ? { backgroundImage: `url(${item.backdrop})`, backgroundSize: "100% 100%" }
+      : undefined;
+  const ink = fill
+    ? { title: "text-[#1f1f1f]", text: "text-[#1f1f1f]/65" }
+    : { title: "text-fg", text: "text-secondary" };
   const visual = "ui-feature-video block aspect-[4/5] w-full object-cover";
 
   return (
@@ -50,7 +56,7 @@ export default async function UiWorkPage({ params }: PageProps<"/[lang]/ui/[slug
 
         <div className="grid overflow-hidden rounded-[24px] bg-surface md:grid-cols-[1fr_minmax(0,38%)] md:rounded-[32px]">
           <div className="relative order-2 md:order-1">
-            {backdrop && (
+            {fill && (
               <div aria-hidden className="absolute inset-0 -scale-y-100 md:-scale-x-100 md:scale-y-100" style={fill} />
             )}
             <div className="relative flex h-full flex-col justify-between gap-6 p-6 md:p-12">
@@ -58,7 +64,7 @@ export default async function UiWorkPage({ params }: PageProps<"/[lang]/ui/[slug
                 {item.tags.map((tag) => (
                   <span
                     key={tag}
-                    className={`rounded-2xl px-2 py-1 text-xs font-semibold leading-4 ${backdrop ? "bg-white/70 text-[#1f1f1f]" : "bg-bg text-fg"}`}
+                    className={`rounded-2xl px-2 py-1 text-xs font-semibold leading-4 ${fill ? "bg-white/70 text-[#1f1f1f]" : "bg-bg text-fg"}`}
                   >
                     {tag}
                   </span>
@@ -66,12 +72,12 @@ export default async function UiWorkPage({ params }: PageProps<"/[lang]/ui/[slug
               </div>
               <div className="flex flex-col gap-3">
                 <p
-                  className={`font-display text-[40px] leading-[44px] tracking-[-0.64px] md:text-[72px] md:leading-[72px] ${backdrop ? "text-[#1f1f1f]" : "text-fg"}`}
+                  className={`font-display text-[40px] leading-[44px] tracking-[-0.64px] md:text-[72px] md:leading-[72px] ${ink.title}`}
                 >
                   {item.name[lang]}
                 </p>
                 <p
-                  className={`max-w-[420px] text-base font-medium leading-5 md:text-lg md:leading-6 ${backdrop ? "text-[#1f1f1f]/65" : "text-secondary"}`}
+                  className={`max-w-[420px] text-base font-medium leading-5 md:text-lg md:leading-6 ${ink.text}`}
                 >
                   {item.subtitle[lang]}
                 </p>

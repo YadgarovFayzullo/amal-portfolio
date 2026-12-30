@@ -1,3 +1,4 @@
+import { LoopVideo } from "./loop-video";
 import { Zoomable } from "./zoomable";
 import type { Block, Shot } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
@@ -460,19 +461,19 @@ function BlockView({ block, locale }: { block: Block; locale: Locale }) {
 
     case "video":
       return (
-        <video
-          src={block.src}
-          poster={block.poster}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          className={`w-full rounded-[32px] object-cover ${
-            block.bordered ? "border border-line-strong" : "bg-surface"
-          }`}
-          style={{ aspectRatio: block.ratio }}
-        />
+        <figure className={`flex flex-col gap-2 ${block.wide ? bleedWide : ""}`}>
+          {block.label && (
+            <figcaption className="text-sm font-medium leading-5 text-muted">{block.label[locale]}</figcaption>
+          )}
+          <LoopVideo
+            src={block.src}
+            poster={block.poster}
+            className={`w-full ${block.backdrop ? "aspect-[4/5] object-contain md:aspect-(--ratio)" : "aspect-(--ratio) object-cover"} ${block.wide ? "rounded-xl md:rounded-2xl" : "rounded-[32px]"} ${
+              block.bordered ? "border border-line-strong" : "bg-surface"
+            }`}
+            style={{ ["--ratio" as string]: block.ratio, backgroundColor: block.backdrop }}
+          />
+        </figure>
       );
 
     case "group":

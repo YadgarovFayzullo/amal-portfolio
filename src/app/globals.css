@@ -151,21 +151,22 @@ body {
   display: none;
 }
 
-/* Плавное появление блоков при скролле (см. components/scroll-reveal.tsx). */
+/*
+ * Плавное появление блоков при скролле (см. components/scroll-reveal.tsx).
+ * Только прозрачность и сдвиг: их рисует видеокарта. Размытие здесь дёргало бы прокрутку.
+ */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  filter: blur(6px);
+  transform: translateY(32px);
+  will-change: opacity, transform;
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1s cubic-bezier(0.25, 0.6, 0.3, 1),
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 /* Стартовая анимация главного экрана: блоки и слова проявляются из размытия по очереди. */
@@ -254,8 +255,9 @@ html.has-custom-cursor * {
   transform: scale(0.3);
 }
 
+/* 64px × 0.69 ≈ 44px */
 .cursor[data-mode="link"] .cursor-dot {
-  transform: scale(1);
+  transform: scale(0.69);
 }
 
 .cursor[data-mode="view"] .cursor-dot {
@@ -266,7 +268,7 @@ html.has-custom-cursor * {
 .cursor[data-mode="solid"] .cursor-dot {
   -webkit-backdrop-filter: grayscale(1) brightness(0.65) contrast(20);
   backdrop-filter: grayscale(1) brightness(0.65) contrast(20);
-  transform: scale(1);
+  transform: scale(0.69);
 }
 
 .cursor-view {
@@ -295,7 +297,7 @@ html.has-custom-cursor * {
 
 .cursor[data-pressed="true"][data-mode="link"] .cursor-dot,
 .cursor[data-pressed="true"][data-mode="solid"] .cursor-dot {
-  transform: scale(0.85);
+  transform: scale(0.58);
 }
 
 .cursor[data-pressed="true"][data-mode="view"] .cursor-view {

@@ -41,7 +41,7 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
 
   return (
     <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-10 md:gap-10 md:px-16 md:py-16">
-      <h2 className="text-center font-display text-[32px] leading-9 tracking-[-0.48px] text-fg md:text-[48px] md:leading-[52px]">
+      <h2 className="text-center font-display text-[28px] leading-8 tracking-[-0.4px] text-fg md:text-[40px] md:leading-[44px]">
         {site.ui.projects[locale]}
       </h2>
 

@@ -21,6 +21,8 @@ export type UiWork = {
   video?: string;
   /** Тот же фон без телефона: им заливается вся карточка на главной и обложка страницы. */
   backdrop?: string;
+  /** Ровный цвет вместо картинки: тот же, что в кадре ролика. */
+  backdropColor?: string;
   sections: Section[];
 };
 
@@ -240,8 +242,9 @@ const uzumFilters: UiWork = {
   intro: uzumBank.intro,
   role: uzumBank.role,
   team: uzumBank.team,
-  cover: uzumImg("cover.webp"),
-  backdrop: uzumImg("backdrop.webp"),
+  cover: uzumImg("film-poster.webp"),
+  video: "/video/uzum-bank.mp4",
+  backdropColor: "#e6dcfd",
   sections: [
     ...uzumBank.sections,
     {

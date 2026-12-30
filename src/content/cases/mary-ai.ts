@@ -111,6 +111,20 @@ export const maryAi: Case = {
         {
           type: "group",
           blocks: [
+            { type: "subtitle", text: t("Prototype", "Прототип") },
+            {
+              type: "video",
+              src: "/video/mary-ai-prototype.mp4",
+              poster: img("prototype-poster.webp"),
+              ratio: "1224 / 796",
+              bordered: true,
+              wide: true,
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
             { type: "subtitle", text: t("POS", "Касса") },
             {
               type: "ps",

@@ -17,8 +17,8 @@ export const site = {
   ),
   hero: {
     lead: t(
-      "I’m Amal. I design high-load web & mobile services for the real world and turn them into working prototypes",
-      "Я Амаль, делаю дизайн нагруженных web & mobile сервисов для реального мира и собираю их в рабочие прототипы",
+      "I’m Amal. I design high-load product interfaces for the real world and build working prototypes",
+      "Я Амаль, делаю интерфейсы нагруженных продуктов для реального мира и собираю рабочие прототипы",
     ),
     focus: t("Startups, B2B/B2C, ERP, CRM, FinTech", "Startups, B2B/B2C, ERP, CRM, FinTech"),
   },
@@ -65,8 +65,8 @@ export type CareerLogo =
   | { kind: "qrtifact" }
   | { kind: "finarum" }
   | { kind: "remoutly" }
-  | { kind: "tint" }
-  | { kind: "education" };
+  | { kind: "dairy" }
+  | { kind: "bucheon" };
 
 export type CareerItem = {
   logo: CareerLogo;
@@ -127,7 +127,7 @@ export const career: CareerItem[] = [
     period: t("2025", "2025"),
   },
   {
-    logo: { kind: "tint" },
+    logo: { kind: "dairy" },
     name: t("Dairy Kitchen", "Молочная кухня"),
     role: t("Graphic Designer", "Graphic Designer"),
     period: t("2024 — 2025", "2024 — 2025"),
@@ -136,7 +136,7 @@ export const career: CareerItem[] = [
 
 export const education: CareerItem[] = [
   {
-    logo: { kind: "education" },
+    logo: { kind: "bucheon" },
     name: t("Bucheon University", "Университет Bucheon"),
     role: t("E-Business", "Электронный бизнес"),
     period: t("2025 — 2029", "2025 — 2029"),

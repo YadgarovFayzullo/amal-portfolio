@@ -199,9 +199,10 @@ export const uzumBank: Case = {
             { type: "subtitle", text: t("Prototype", "Прототип") },
             {
               type: "video",
-              src: "/video/uzum-bank-prototype.mp4",
-              poster: img("prototype-poster.webp"),
-              ratio: "800 / 440",
+              src: "/video/uzum-bank.mp4",
+              poster: "/img/ui/uzum-filters/film-poster.webp",
+              ratio: "5 / 4",
+              backdrop: "#e6dcfd",
             },
           ],
         },

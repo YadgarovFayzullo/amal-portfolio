@@ -67,11 +67,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <section data-reveal className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-4 py-10 md:gap-16 md:px-50 md:py-16">
         <div className="flex flex-col gap-6 md:gap-8">
-          <h2 className="text-center font-display text-[32px] leading-9 tracking-[-0.48px] text-fg md:text-[48px] md:leading-[52px]">{site.ui.career[lang]}</h2>
+          <h2 className="text-center font-display text-[28px] leading-8 tracking-[-0.4px] text-fg md:text-[40px] md:leading-[44px]">{site.ui.career[lang]}</h2>
           <CareerList items={career} locale={lang} />
         </div>
         <div className="flex flex-col gap-6 md:gap-8">
-          <h2 className="text-center font-display text-[32px] leading-9 tracking-[-0.48px] text-fg md:text-[48px] md:leading-[52px]">{site.ui.education[lang]}</h2>
+          <h2 className="text-center font-display text-[28px] leading-8 tracking-[-0.4px] text-fg md:text-[40px] md:leading-[44px]">{site.ui.education[lang]}</h2>
           <CareerList items={education} locale={lang} divided={false} />
         </div>
       </section>

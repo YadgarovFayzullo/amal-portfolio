@@ -65,8 +65,20 @@ export type Block =
   /**
    * Запись прототипа (в макете — видео-заливка). src — mp4 из public/video,
    * poster — первый кадр, показывается пока видео грузится или файла ещё нет.
+   * wide — десктопный интерфейс: кадр шире текста на 120px с каждой стороны, чтобы читались надписи.
+   * backdrop — вертикальный ролик 4:5 на ровном фоне: цвет продолжает фон ролика по бокам,
+   * ratio действует на десктопе, на телефоне ролик показан в своих пропорциях.
    */
-  | { type: "video"; src: string; poster: string; ratio: string; bordered?: boolean }
+  | {
+      type: "video";
+      src: string;
+      poster: string;
+      ratio: string;
+      bordered?: boolean;
+      wide?: boolean;
+      label?: Text;
+      backdrop?: string;
+    }
   | { type: "group"; blocks: Block[] };
 
 export type Section = { title: Text; blocks: Block[] };

@@ -108,6 +108,19 @@ export const qrtifact: Case = {
         {
           type: "group",
           blocks: [
+            { type: "subtitle", text: t("Prototype", "Прототип") },
+            {
+              type: "video",
+              src: "/video/qrtifact-prototype.mp4",
+              poster: img("prototype-poster.webp"),
+              ratio: "5 / 4",
+              backdrop: "#f9e1e1",
+            },
+          ],
+        },
+        {
+          type: "group",
+          blocks: [
             { type: "subtitle", text: t("Scenario", "Сценарий") },
             {
               type: "p",
