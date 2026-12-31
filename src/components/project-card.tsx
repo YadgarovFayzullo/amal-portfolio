@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Img } from "./img";
 import { ProjectArt } from "./project-art";
 import { site } from "@/content/site";
 import type { Case } from "@/content/types";
@@ -21,11 +22,11 @@ const flex: Record<CardLayout, string> = {
 
 /**
  * Обложка-карточка: серая в покое, фирменный баннер из макета проявляется при наведении.
- * Ролик, если он есть, играет в обоих слоях: они стартуют вместе и совпадают по месту.
+ * Ролик, если он есть, играет в нижнем слое, верхний повторяет его кадры (VideoMirror).
  */
 function CardArt({ item, width, className = "" }: { item: Case; width?: number; className?: string }) {
   return (
-    <div className={`relative ${className}`}>
+    <div data-card-art className={`relative ${className}`}>
       <ProjectArt slug={item.slug} variant="card" tags={[]} tagLine={item.tags} width={width} live />
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
         <ProjectArt slug={item.slug} variant="hover" tags={[]} tagLine={item.tags} width={width} live />
@@ -66,7 +67,7 @@ export function ProjectCard({
           </>
         )}
         {item.comingSoon && (
-          <img
+          <Img
             src="/img/home/soon.svg"
             alt={site.ui.comingSoon[locale]}
             className="pointer-events-none absolute right-0 top-0 size-16 md:size-20"

@@ -51,10 +51,10 @@ export default async function CasePage({ params }: PageProps<"/[lang]/projects/[
 
         <div className="w-full overflow-hidden rounded-[32px]">
           <div className="md:hidden">
-            <ProjectArt slug={item.slug} variant="card" tags={item.tags} live />
+            <ProjectArt slug={item.slug} variant="card" tags={item.tags} live eager />
           </div>
           <div className="hidden md:block">
-            <ProjectArt slug={item.slug} variant="hero" tags={item.tags} live />
+            <ProjectArt slug={item.slug} variant="hero" tags={item.tags} live eager />
           </div>
         </div>
       </section>

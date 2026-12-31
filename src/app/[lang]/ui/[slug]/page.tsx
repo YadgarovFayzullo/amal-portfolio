@@ -86,7 +86,7 @@ export default async function UiWorkPage({ params }: PageProps<"/[lang]/ui/[slug
           </div>
           <div className="order-1 md:order-2" style={fill}>
             {item.video ? (
-              <LoopVideo src={item.video} poster={item.cover} className={visual} />
+              <LoopVideo src={item.video} poster={item.cover} className={visual} eager />
             ) : (
               <img src={item.cover} alt="" data-zoomable className={visual} />
             )}

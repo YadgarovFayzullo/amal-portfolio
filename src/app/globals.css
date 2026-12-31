@@ -15,13 +15,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Season Mix";
-  src: url("/fonts/SeasonMix-SemiBoldItalic.woff2") format("woff2");
-  font-weight: 600;
-  font-style: italic;
-  font-display: swap;
-}
 
 :root {
   --bg: #ffffff;

@@ -1,3 +1,4 @@
+import { Img } from "./img";
 import { reviews, site } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
 
@@ -18,7 +19,7 @@ export function Reviews({ locale }: { locale: Locale }) {
           >
             <p className="text-base font-normal leading-5 text-fg">{review.text[locale]}</p>
             <div className="flex items-center gap-4">
-              <img src={review.avatar} alt={review.author} className="size-10 rounded-lg object-cover" />
+              <Img src={review.avatar} alt={review.author} className="size-10 rounded-lg object-cover" />
               <div className="flex flex-col">
                 <span className="text-sm font-medium leading-5 text-fg">{review.author}</span>
                 <span className="text-sm leading-5 text-muted">{review.position[locale]}</span>

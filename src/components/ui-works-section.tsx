@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Img } from "./img";
 import { LoopVideo } from "./loop-video";
 import { site } from "@/content/site";
 import { uiWorks, type UiWork } from "@/content/ui-works";
@@ -27,7 +28,7 @@ export function UiWorksSection({ locale }: { locale: Locale }) {
 /** Главный визуал работы: ролик, если он есть, иначе картинка. */
 function Visual({ item, className }: { item: UiWork; className: string }) {
   if (item.video) return <LoopVideo src={item.video} poster={item.cover} className={className} />;
-  return <img src={item.cover} alt="" className={className} />;
+  return <Img src={item.cover} sizes="(min-width: 768px) 340px, 100vw" className={className} />;
 }
 
 /** Ярлыки. onLight — карточка со своим светлым фоном, цвета не зависят от темы. */

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { CareerList } from "@/components/career";
 import { HeroStickers } from "@/components/hero-stickers";
+import { Img } from "@/components/img";
 import { ProjectsSection } from "@/components/projects-section";
 import { Reviews } from "@/components/reviews";
 import { UiWorksSection } from "@/components/ui-works-section";
@@ -21,8 +22,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-[1440px] items-center justify-center px-4 pb-10 pt-10 md:min-h-[calc(100svh-5rem)] md:px-20 md:pb-14 md:pt-14">
         <div className="flex w-full max-w-[800px] flex-col items-center">
           <div className="flex flex-col items-center gap-4">
-            <img
+            <Img
               src="/img/home/avatar.webp"
+              // Фото горизонтальное и обрезается до квадрата, поэтому ширина с запасом.
+              sizes="230px"
+              loading="eager"
+              fetchPriority="high"
               alt={site.name[lang]}
               className="intro size-[112px] rounded-2xl object-cover md:size-[152px]"
               style={introDelay(0)}

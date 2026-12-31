@@ -2,7 +2,8 @@
 
 import { useCallback, useRef } from "react";
 import { u } from "./art";
-import { LoopVideo } from "./loop-video";
+import { Img } from "./img";
+import { LoopVideo, VideoMirror } from "./loop-video";
 
 /** Когда камера смотрит на верх телефона (0), а когда на низ (1): [секунда ролика, положение]. */
 export type Pan = [time: number, position: number][];
@@ -28,6 +29,8 @@ export function PhoneFilm({
   src,
   poster,
   live,
+  mirror,
+  eager,
   x,
   y,
   w,
@@ -38,6 +41,9 @@ export function PhoneFilm({
   src: string;
   poster: string;
   live?: boolean;
+  /** Слой, который проявляется при наведении: повторяет ролик карточки под ним. */
+  mirror?: boolean;
+  eager?: boolean;
   x: number;
   y: number;
   w: number;
@@ -55,13 +61,17 @@ export function PhoneFilm({
 
   return (
     <div ref={box} className="absolute" style={{ left: u(x), top: u(y), width: u(w), height: u(1308 * k) }}>
-      <img src={frame} alt="" className="absolute inset-0 size-full" />
+      <Img src={frame} sizes={`${Math.ceil(w * 1.12)}px`} className="absolute inset-0 size-full" />
       {live && (
         <div
           className="absolute overflow-hidden"
           style={{ left: u(34 * k), top: u(34 * k), width: u(572 * k), height: u(1241 * k), borderRadius: u(85 * k) }}
         >
-          <LoopVideo src={src} poster={poster} className="size-full object-cover" onFrame={onFrame} />
+          {mirror ? (
+            <VideoMirror poster={poster} className="size-full object-cover" onFrame={onFrame} />
+          ) : (
+            <LoopVideo src={src} poster={poster} className="size-full object-cover" onFrame={onFrame} eager={eager} />
+          )}
         </div>
       )}
     </div>

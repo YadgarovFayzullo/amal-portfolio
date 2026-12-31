@@ -1,5 +1,6 @@
 import { Art, Piece, Tags, u } from "./art";
-import { LoopVideo } from "./loop-video";
+import { Img } from "./img";
+import { LoopVideo, VideoMirror } from "./loop-video";
 import { PhoneFilm, type Pan } from "./phone-film";
 import type { CaseSlug } from "@/content/types";
 
@@ -58,6 +59,8 @@ type ArtProps = {
   width?: number;
   /** На экране устройства играет ролик, если он есть у проекта. */
   live?: boolean;
+  /** Обложка на первом экране: постер ролика нужен сразу. */
+  eager?: boolean;
 };
 
 /** Цвет строки тегов: themed — по теме сайта (серая карточка), dark и light — для фирменного фона. */
@@ -110,7 +113,7 @@ function geo(variant: Variant, width = CARD_W) {
   return { w: width, h: 400, pad: 16, dx: (width - CARD_W) / 2 };
 }
 
-function MaryArt({ variant, tags, tagLine, width, live }: ArtProps) {
+function MaryArt({ variant, tags, tagLine, width, live, eager }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
@@ -141,11 +144,10 @@ function MaryArt({ variant, tags, tagLine, width, live }: ArtProps) {
         style={OVERLAY}
       />
       <Piece src="/img/home/mary-screen.webp" contain {...mac} />
-      {live && <MacbookVideo src="/video/mary-ai.mp4" poster="/img/mary-ai/film-poster.webp" full {...mac} />}
+      {live && <MacbookVideo src="/video/mary-ai.mp4" poster="/img/mary-ai/film-poster.webp" full mirror={hover} eager={eager} {...mac} />}
       <div className="absolute left-0 top-0 flex items-center" style={{ padding: u(g.pad), gap: u(card ? 8 : 12) }}>
-        <img
+        <Img
           src={hero ? "/img/mary-ai/fe5bf.svg" : hover ? "/img/mary-ai/logo-white.svg" : "/img/home/mary-mark.svg"}
-          alt=""
           style={{ width: u(card ? 27 : 38), height: u(card ? 27 : 38) }}
         />
         <span
@@ -175,7 +177,7 @@ function rightPhone(g: { w: number; h: number }, card: boolean) {
 /** Ролик Finarum: вниз к «Создать лечение» и счёту, вверх к способам оплаты, вниз к «Подтвердить», вверх к началу. */
 const FINARUM_PAN: Pan = [[0, 0], [1.1, 0], [2, 1], [7.5, 1], [8.4, 0], [10.6, 0], [11.4, 1], [13.4, 1], [14.3, 0], [16, 0]];
 
-function FinarumArt({ variant, tags, tagLine, width, live }: ArtProps) {
+function FinarumArt({ variant, tags, tagLine, width, live, eager }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
@@ -193,10 +195,12 @@ function FinarumArt({ variant, tags, tagLine, width, live }: ArtProps) {
         <Piece src="/img/finarum/watermark.svg" x={center - 215} y={-22} w={430} h={430} style={OVERLAY} />
       )}
       <PhoneFilm
-        frame="/img/finarum/16177.webp"
+        frame="/img/finarum/phone-frame.webp"
         src="/video/finarum-cover.mp4"
         poster="/img/finarum/film-poster.webp"
         live={live}
+        mirror={hover}
+        eager={eager}
         {...phone}
         pan={FINARUM_PAN}
       />
@@ -204,20 +208,17 @@ function FinarumArt({ variant, tags, tagLine, width, live }: ArtProps) {
         className="absolute left-0 top-0 flex items-center"
         style={{ padding: u(g.pad + (card ? 4.5 : 6)), gap: u(card ? 9 : 12) }}
       >
-        <img
+        <Img
           src="/img/home/finarum-mark.svg"
-          alt=""
           style={{ width: u(card ? 27 : 36), height: u(card ? 27 : 36) }}
         />
-        <img
+        <Img
           src={card ? "/img/home/finarum-word.svg" : "/img/finarum/487bc.svg"}
-          alt=""
           className={hover ? "" : "dark:hidden"}
           style={{ width: u(card ? 90 : 120), height: u(card ? 18 : 24) }}
         />
-        <img
+        <Img
           src={card ? "/img/home/finarum-word-dark.svg" : "/img/finarum/487bc.svg"}
-          alt=""
           className={hover ? "hidden" : "hidden dark:block"}
           style={{ width: u(card ? 90 : 120), height: u(card ? 18 : 24) }}
         />
@@ -275,13 +276,12 @@ function IpotekaArt({ variant, tags, tagLine, width }: ArtProps) {
         }}
       >
         {hover ? (
-          <img src="/img/ipoteka/lock-white.svg" alt="" style={{ width: u(32), height: u(32) }} />
+          <Img src="/img/ipoteka/lock-white.svg" style={{ width: u(32), height: u(32) }} />
         ) : (
           <>
-            <img src="/img/home/lock.svg" alt="" className="dark:hidden" style={{ width: u(32), height: u(32) }} />
-            <img
+            <Img src="/img/home/lock.svg" className="dark:hidden" style={{ width: u(32), height: u(32) }} />
+            <Img
               src="/img/home/lock-dark.svg"
-              alt=""
               className="hidden dark:block"
               style={{ width: u(32), height: u(32) }}
             />
@@ -373,7 +373,7 @@ const QRTIFACT_PAN: Pan = [
   [9.7, 0], [10.5, 1], [10.9, 1], [11.8, 0], [13.4, 0], [14.2, 1], [14.8, 1], [15.7, 0], [16, 0],
 ];
 
-function QrtifactArt({ variant, tags, tagLine, width, live }: ArtProps) {
+function QrtifactArt({ variant, tags, tagLine, width, live, eager }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
@@ -384,10 +384,12 @@ function QrtifactArt({ variant, tags, tagLine, width, live }: ArtProps) {
       {hero && <Piece src="/img/qrtifact/11f21.svg" x={center - 231} y={-3} w={463} h={463} />}
       {hover && <Piece src="/img/qrtifact/watermark.svg" x={center - 219} y={-3} w={438} h={438} />}
       <PhoneFilm
-        frame="/img/qrtifact/79fe9.webp"
+        frame="/img/qrtifact/phone-frame.webp"
         src="/video/qrtifact-cover.mp4"
         poster="/img/qrtifact/film-poster.webp"
         live={live}
+        mirror={hover}
+        eager={eager}
         {...phone}
         pan={QRTIFACT_PAN}
       />
@@ -420,9 +422,8 @@ function UzumArt({ variant, tags, tagLine, width }: ArtProps) {
             className="absolute overflow-hidden opacity-10"
             style={{ left: u(583), top: u(-46), width: u(606), height: u(596.677), ...OVERLAY }}
           >
-            <img
+            <Img
               src="/img/uzum-bank/6a852.webp"
-              alt=""
               className="absolute left-0 top-0 h-full max-w-none"
               style={{ width: "315.77%" }}
             />
@@ -499,8 +500,8 @@ function RemoutlyArt({ variant, tags, tagLine, width }: ArtProps) {
       ))}
       {card ? (
         <div className="absolute left-0 top-0 flex items-center" style={{ padding: u(16), gap: u(10.667) }}>
-          <img src="/img/remoutly/rem-small.svg" alt="" style={{ width: u(32), height: u(32) }} />
-          <img src="/img/remoutly/wordmark.svg" alt="" style={{ width: u(117.333), height: u(24.033) }} />
+          <Img src="/img/remoutly/rem-small.svg" style={{ width: u(32), height: u(32) }} />
+          <Img src="/img/remoutly/wordmark.svg" style={{ width: u(117.333), height: u(24.033) }} />
         </div>
       ) : (
         <Piece src="/img/remoutly/logo.svg" contain x={32} y={32} w={233} h={48} />
@@ -520,6 +521,8 @@ function MacbookVideo({
   src,
   poster,
   full,
+  mirror,
+  eager,
   x,
   y,
   w,
@@ -528,6 +531,8 @@ function MacbookVideo({
   src: string;
   poster: string;
   full?: boolean;
+  mirror?: boolean;
+  eager?: boolean;
   x: number;
   y: number;
   w: number;
@@ -536,6 +541,7 @@ function MacbookVideo({
   const k = Math.min(w / 1600, h / 1040);
   const left = x + (w - 1600 * k) / 2;
   const top = y + (h - 1040 * k) / 2;
+  const screen = `absolute inset-x-0 bottom-0 block w-full object-cover ${full ? "h-full" : "aspect-[8/5]"}`;
   return (
     <div
       className={`absolute overflow-hidden ${full ? "bg-[#f7f7f7]" : "bg-[#18181a]"}`}
@@ -554,16 +560,16 @@ function MacbookVideo({
           style={{ left: u(539 * k), width: u(149 * k), height: u(27 * k), borderRadius: `0 0 ${u(9 * k)} ${u(9 * k)}` }}
         />
       )}
-      <LoopVideo
-        src={src}
-        poster={poster}
-        className={`absolute inset-x-0 bottom-0 block w-full object-cover ${full ? "h-full" : "aspect-[8/5]"}`}
-      />
+      {mirror ? (
+        <VideoMirror poster={poster} className={screen} />
+      ) : (
+        <LoopVideo src={src} poster={poster} className={screen} eager={eager} />
+      )}
     </div>
   );
 }
 
-function DocMaxxingArt({ variant, tags, tagLine, width, live }: ArtProps) {
+function DocMaxxingArt({ variant, tags, tagLine, width, live, eager }: ArtProps) {
   const g = geo(variant, width);
   const hero = variant === "hero";
   const hover = variant === "hover";
@@ -584,12 +590,11 @@ function DocMaxxingArt({ variant, tags, tagLine, width, live }: ArtProps) {
       {/* Новый дашборд в мокапе MacBook — размеры и позиции как у Mary Ai. */}
       <Piece src="/img/docmaxxing/macbook.webp" contain {...mac} />
       {live && (
-        <MacbookVideo src="/video/docmaxxing-detector.mp4" poster="/img/docmaxxing/detector-poster.webp" {...mac} />
+        <MacbookVideo src="/video/docmaxxing-detector.mp4" poster="/img/docmaxxing/detector-poster.webp" mirror={hover} eager={eager} {...mac} />
       )}
       <div className="absolute left-0 top-0 flex items-center" style={{ padding: u(g.pad), gap: u(card ? 8 : 12) }}>
-        <img
+        <Img
           src="/img/docmaxxing/mark.webp"
-          alt=""
           style={{
             width: u(card ? 28 : 40),
             height: u(card ? 28 : 40),
@@ -630,6 +635,7 @@ export function ProjectArt({
   tagLine,
   width,
   live,
+  eager,
 }: {
   slug: CaseSlug;
   variant: Variant;
@@ -639,7 +645,9 @@ export function ProjectArt({
   /** Ширина холста карточки в пикселях макета, если карточка шире стандартной (504). */
   width?: number;
   live?: boolean;
+  /** Обложка на первом экране. */
+  eager?: boolean;
 }) {
   const Component = arts[slug];
-  return <Component variant={variant} tags={tags} tagLine={tagLine} width={width} live={live} />;
+  return <Component variant={variant} tags={tags} tagLine={tagLine} width={width} live={live} eager={eager} />;
 }

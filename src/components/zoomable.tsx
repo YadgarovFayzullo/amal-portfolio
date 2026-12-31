@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "./icon";
+import { Img } from "./img";
 
 type ZoomableProps = {
   src: string;
@@ -28,7 +29,7 @@ export function Zoomable({ src, full, alt = "", ratio, className = "", label }: 
         aria-label={label}
         className="group/zoom relative block w-full cursor-zoom-in"
       >
-        <img src={src} alt={alt} className={`w-full object-cover ${className}`} style={{ aspectRatio: ratio }} />
+        <Img src={src} alt={alt} sizes="(min-width: 832px) 800px, 100vw" className={`w-full object-cover ${className}`} style={{ aspectRatio: ratio }} />
         <span className="absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full bg-bg/80 text-fg opacity-0 backdrop-blur transition-opacity group-hover/zoom:opacity-100">
           <Icon name="zoom" size={16} />
         </span>
@@ -93,7 +94,7 @@ export function ZoomImages() {
     const onClick = (event: MouseEvent) => {
       const img = (event.target as Element | null)?.closest?.<HTMLImageElement>("img[data-zoomable]");
       if (!img) return;
-      setCurrent({ src: img.dataset.full || img.currentSrc || img.src, alt: img.alt });
+      setCurrent({ src: img.dataset.full || img.src, alt: img.alt });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

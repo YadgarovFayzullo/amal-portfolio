@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Literata, Poppins } from "next/font/google";
-import { GeistPixelSquare } from "geist/font/pixel";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import "../globals.css";
 import { Cursor } from "@/components/cursor";
 import { Footer } from "@/components/footer";
@@ -23,12 +24,22 @@ const display = Literata({
   subsets: ["latin", "cyrillic"],
   weight: ["500", "600"],
   style: ["normal", "italic"],
+  preload: false,
 });
 
 const poppins = Poppins({
   variable: "--font-poppins-var",
   subsets: ["latin"],
   weight: ["600"],
+  preload: false,
+});
+
+/** Подключаем одно начертание напрямую: общий модуль geist/font/pixel заставляет страницу грузить все пять. */
+const pixel = localFont({
+  src: "../../../node_modules/geist/dist/fonts/geist-pixel/GeistPixel-Square.woff2",
+  variable: "--font-geist-pixel-square",
+  weight: "500",
+  adjustFontFallback: false,
 });
 
 export async function generateStaticParams() {
@@ -48,13 +59,16 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
+  // Шрифт заголовков виден сразу на первом экране.
+  preload("/fonts/SeasonMix-Medium.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
   return (
     <html
       lang={lang}
       // Новая страница открывается сразу сверху, а не проезжает туда через всю высоту.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geist.variable} ${display.variable} ${poppins.variable} ${GeistPixelSquare.variable} h-full`}
+      className={`${geist.variable} ${display.variable} ${poppins.variable} ${pixel.variable} h-full`}
     >
       <head>
         <script

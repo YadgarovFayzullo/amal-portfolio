@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Img } from "./img";
 
 /** Один пиксель макета. */
 export const u = (value: number) => `calc(var(--u) * ${value})`;
@@ -39,9 +40,10 @@ type PieceProps = {
 /** Картинка, расставленная по координатам макета. */
 export function Piece({ src, x, y, w, h, radius, className = "", style, contain }: PieceProps) {
   return (
-    <img
+    <Img
       src={src}
-      alt=""
+      // Обложка на экране бывает чуть крупнее макета.
+      sizes={`${Math.ceil(w * 1.12)}px`}
       aria-hidden
       className={`absolute ${contain ? "object-contain" : "object-cover"} ${className}`}
       style={{

@@ -1,3 +1,4 @@
+import { Img } from "./img";
 import { LoopVideo } from "./loop-video";
 import { Zoomable } from "./zoomable";
 import type { Block, Shot } from "@/content/types";
@@ -34,9 +35,9 @@ function Phones({
       <div className={`flex min-w-max gap-4 md:min-w-0 ${spread ? "md:justify-between" : "md:justify-center"}`}>
         {items.map((shot, index) => (
           <figure key={`${shot.src}-${index}`} className="flex flex-col items-center gap-2">
-            <img
+            <Img
               src={shot.src}
-              alt=""
+              sizes="190px"
               data-zoomable
               className={`aspect-[156/328] rounded-2xl object-cover ${
                 bleed
@@ -64,7 +65,7 @@ function Screens({ items, locale, bleed }: { items: Shot[]; locale: Locale; blee
       <div className="flex min-w-max items-center gap-6 md:min-w-0">
         {items.map((shot, index) => (
           <figure key={`${shot.src}-${index}`} className="flex w-[220px] flex-col gap-4 md:w-auto md:flex-1">
-            <img src={shot.src} alt="" data-zoomable className="h-[124px] w-full object-contain md:h-[173px]" />
+            <Img src={shot.src} sizes="300px" data-zoomable className="h-[124px] w-full object-contain md:h-[173px]" />
             <Caption shot={shot} locale={locale} />
           </figure>
         ))}
@@ -78,7 +79,7 @@ function Wide({ items, locale }: { items: Shot[]; locale: Locale }) {
     <div className={`${surface} flex w-full flex-col gap-4 p-4 md:flex-row md:items-start`}>
       {items.map((shot, index) => (
         <figure key={`${shot.src}-${index}`} className="flex flex-1 flex-col gap-4 px-2 py-6">
-          <img src={shot.src} alt="" data-zoomable className="aspect-[156/87] w-full rounded-lg object-cover" />
+          <Img src={shot.src} sizes="(min-width: 768px) 380px, 100vw" data-zoomable className="aspect-[156/87] w-full rounded-lg object-cover" />
           <Caption shot={shot} locale={locale} />
         </figure>
       ))}
@@ -102,16 +103,16 @@ function Devices({
               className="art-canvas relative w-full"
               style={{ ["--art-w" as string]: 349.5, aspectRatio: "349.5 / 216" }}
             >
-              <img
+              <Img
                 src={item.desktop}
-                alt=""
+                sizes="340px"
                 data-zoomable
                 className="absolute left-0 top-0 object-cover"
                 style={{ width: "calc(var(--u) * 332)", height: "calc(var(--u) * 216)" }}
               />
-              <img
+              <Img
                 src={item.mobile}
-                alt=""
+                sizes="90px"
                 data-zoomable
                 className="absolute object-cover"
                 style={{
@@ -157,12 +158,13 @@ function Gallery({
       : tiles.length === 2 || tiles.length === 4
         ? "grid-cols-2"
         : "grid-cols-2 md:grid-cols-3";
+  const tileSizes = tiles.length === 1 ? "(min-width: 768px) 960px, 100vw" : "(min-width: 768px) 480px, 50vw";
 
   return (
     <div className={`flex w-full flex-col gap-3 ${bleed ? bleedWide : ""}`}>
       {first && (
         <figure className={`${surface} flex flex-col items-center gap-3 px-4 pb-6 pt-1 md:px-12 md:pb-8 md:pt-2`}>
-          <img src={first.src} alt="" data-zoomable className="aspect-[20/13] w-full object-contain" />
+          <Img src={first.src} sizes="(min-width: 768px) 960px, 100vw" data-zoomable className="aspect-[20/13] w-full object-contain" />
           <Caption shot={first} locale={locale} />
         </figure>
       )}
@@ -173,7 +175,7 @@ function Gallery({
               key={`${shot.src}-${index}`}
               className="flex flex-col gap-2 rounded-2xl bg-surface px-3 pb-4 pt-1 md:rounded-[24px] md:px-5 md:pb-5 md:pt-2"
             >
-              <img src={shot.src} alt="" data-zoomable className="aspect-[20/13] w-full object-contain" />
+              <Img src={shot.src} sizes={tileSizes} data-zoomable className="aspect-[20/13] w-full object-contain" />
               <Caption shot={shot} locale={locale} />
             </figure>
           ))}
@@ -196,9 +198,9 @@ function Shots({ items, locale }: { items: Shot[]; locale: Locale }) {
     <div className={`grid w-full grid-cols-1 gap-3 ${cols} ${wide ? bleedWide : ""} ${items.length === 1 ? "mx-auto max-w-[420px]" : ""}`}>
       {items.map((shot, index) => (
         <figure key={`${shot.src}-${index}`} className="flex flex-col gap-2">
-          <img
+          <Img
             src={shot.src}
-            alt=""
+            sizes="(min-width: 640px) 420px, 100vw"
             data-zoomable
             className="aspect-[4/5] w-full rounded-2xl bg-surface object-cover md:rounded-[24px]"
           />
@@ -281,7 +283,7 @@ function BlockView({ block, locale }: { block: Block; locale: Locale }) {
         <div className={`grid grid-cols-1 gap-3 ${cols}`}>
           {block.items.map((card, index) => (
             <article key={index} className="flex flex-col gap-4 rounded-2xl bg-surface p-6 md:p-8">
-              {card.icon && <img src={card.icon} alt="" className="size-6 dark:invert" />}
+              {card.icon && <Img src={card.icon} className="size-6 dark:invert" />}
               {card.num && (
                 <span className="flex w-7 items-center justify-center rounded-lg bg-white p-1 font-pixel text-base leading-5 text-[#383838]">
                   {card.num}
@@ -455,7 +457,7 @@ function BlockView({ block, locale }: { block: Block; locale: Locale }) {
       return (
         <div className="flex items-center gap-3">
           <p className="text-base leading-5 text-fg">{block.text[locale]}</p>
-          <img src={block.logo} alt="" className="size-9 object-cover" />
+          <Img src={block.logo} className="size-9 object-cover" />
         </div>
       );
 
